@@ -197,12 +197,11 @@
 }
 .kos__navrhy {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 .kos__navrh {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-columns: 76px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
   padding: 12px;
@@ -237,12 +236,59 @@
   line-height: 1.4;
   color: var(--faint);
 }
+.kos__navrh-foto--ikona {
+  display: grid;
+  place-items: center;
+  background: rgba(0, 154, 192, 0.08);
+  color: var(--cyan);
+}
+.kos__navrh-foto--ikona svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .kos__navrh-akcia {
-  grid-column: 2;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 4px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.kos__navrh-akcia .kos__pridaj {
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kos__ledbod {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+.kos__ledbod--zlta {
+  background: #ffd9a0;
+  color: #ffd9a0;
+}
+.kos__ledbod--modra {
+  background: #5fb8ff;
+  color: #5fb8ff;
+}
+@media (max-width: 640px) {
+  .kos__navrh {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .kos__navrh-foto {
+    width: 64px;
+  }
+  .kos__navrh-akcia {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
 }
 .kos__navrh-akcia b {
   font-size: 0.9375rem;

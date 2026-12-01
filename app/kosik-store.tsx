@@ -29,6 +29,8 @@ export type PolozkaKosika = {
   obrazok: string;
   /** skrinka s nastaviteľnými nožičkami — platba k nej pripočíta príplatok (app/nozicky.ts) */
   nozicky?: boolean;
+  /** skrinka s LED podsvietením — platba počíta cenu LED verzie (cenaLedEur) */
+  led?: "zlta" | "modra";
 };
 
 type Kontext = {
@@ -38,6 +40,8 @@ type Kontext = {
   pridaj: (p: Omit<PolozkaKosika, "ks">, ks?: number) => void;
   uber: (id: string) => void;
   zmenPocet: (id: string, ks: number) => void;
+  /** vymení položku za inú (skrinka s LED či nožičkami), počet kusov ostane */
+  nahrad: (id: string, nova: Omit<PolozkaKosika, "ks">) => void;
   vyprazdni: () => void;
   /** true až po načítaní z localStorage — bez toho by sa server a klient rozišli */
   pripravene: boolean;
@@ -93,6 +97,23 @@ export function KosikProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const nahrad = useCallback((id: string, nova: Omit<PolozkaKosika, "ks">) => {
+    setPolozky((prev) => {
+      const stara = prev.find((x) => x.id === id);
+      if (!stara) return prev;
+      const bez = prev.filter((x) => x.id !== id);
+      // rovnaká vylepšená položka už v košíku je — kusy sa spočítajú
+      const i = bez.findIndex((x) => x.id === nova.id);
+      if (i >= 0) {
+        const kopia = [...bez];
+        kopia[i] = { ...kopia[i], ks: Math.min(99, kopia[i].ks + stara.ks) };
+        return kopia;
+      }
+      const kam = prev.findIndex((x) => x.id === id);
+      return [...bez.slice(0, kam), { ...nova, ks: stara.ks }, ...bez.slice(kam)];
+    });
+  }, []);
+
   const vyprazdni = useCallback(() => setPolozky([]), []);
 
   const hodnota = useMemo<Kontext>(
@@ -103,10 +124,11 @@ export function KosikProvider({ children }: { children: React.ReactNode }) {
       pridaj,
       uber,
       zmenPocet,
+      nahrad,
       vyprazdni,
       pripravene,
     }),
-    [polozky, pridaj, uber, zmenPocet, vyprazdni, pripravene]
+    [polozky, pridaj, uber, zmenPocet, nahrad, vyprazdni, pripravene]
   );
 
   return <KosikContext.Provider value={hodnota}>{children}</KosikContext.Provider>;

@@ -20,8 +20,9 @@ export async function generateMetadata({
   const p = await nacitajSkrinku(slug);
   if (!p) return { title: "Skrinka sa nenašla" };
   return {
-    title: `Skrinka ${p.name} cm | AQUAPRIME`,
-    description: p.desc,
+    // vlastný titulok a popis z administrácie majú prednosť
+    title: p.seoTitulok || `Skrinka ${p.name} cm | AQUAPRIME`,
+    description: p.seoPopis || p.desc.slice(0, 300),
     alternates: {
       canonical: `/skrinky/${p.slug}`,
       languages: { sk: `/skrinky/${p.slug}`, en: `/en/skrinky/${p.slug}` },

@@ -14,6 +14,7 @@ import {
 import Swatch from "../../Swatch";
 import DekorKarta from "./DekorKarta";
 import { posli, type StavKatalogu } from "./api";
+import RozsirenyObsah from "./RozsirenyObsah";
 
 /* ---------------- pomocníci ---------------- */
 
@@ -465,6 +466,9 @@ export default function FormularSkrinky({
           </button>
         </div>
       </div>
+
+      {/* ---------- vlastný obsah detailu a SEO ---------- */}
+      <RozsirenyObsah draft={draft} zmen={zmen} />
 
       {/* ---------- dekory ---------- */}
       <h2 className="ad-h2">Dekory a fotky</h2>

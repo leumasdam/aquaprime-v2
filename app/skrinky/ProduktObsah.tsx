@@ -1,14 +1,20 @@
 import type { CSSProperties } from "react";
 import { cenaEur, type Product, type Tier } from "../products";
 import { nacitajSkrinky } from "../katalog/skrinky";
-import { odkaz, podorysText, radText, type Jazyk } from "../jazyk";
+import { nacitajAkvaria } from "../katalog/akvaria";
+import { odkaz, radText, type Jazyk } from "../jazyk";
 import type { Slovnik } from "../preklady";
 import ProductGallery from "../ProductGallery";
-import ProductCard from "../ProductCard";
-import SkrinkaDoKosika from "../SkrinkaDoKosika";
-import VolbaNoziciek from "./VolbaNoziciek";
-import OdkazNaDopyt from "./OdkazNaDopyt";
+import NakupnyPanel from "./NakupnyPanel";
 import Drobcek from "../Drobcek";
+import {
+  AkvariaNaSkrinku,
+  CasteOtazky,
+  PopisAParametre,
+  PorovnanieVyhotoveni,
+  RozmeryRadu,
+  otazkyPreLd,
+} from "./DetailSekcie";
 
 const ACCENT: Record<Tier, string> = {
   premium: "var(--gold)",
@@ -16,6 +22,30 @@ const ACCENT: Record<Tier, string> = {
   basic: "#8ea9b4",
 };
 
+/* Ikony k riadkom o výrobe, zálohe a doprave v nákupnej časti. */
+const INFO_IKONY = [
+  <svg key="vyroba" viewBox="0 0 24 24" aria-hidden>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
+  </svg>,
+  <svg key="zaloha" viewBox="0 0 24 24" aria-hidden>
+    <rect x="3.5" y="6" width="17" height="12" rx="1.5" />
+    <path d="M3.5 10h17M7 14.5h3" />
+  </svg>,
+  <svg key="doprava" viewBox="0 0 24 24" aria-hidden>
+    <path d="M2.5 7h11v9h-11zM13.5 10h4l3 3v3h-7z" />
+    <circle cx="6.5" cy="17.5" r="1.6" />
+    <circle cx="17" cy="17.5" r="1.6" />
+  </svg>,
+];
+
+/**
+ * Detail skrinky. Od 1. 12. 2026 podľa smeru „B": hore galéria a nákupná
+ * časť (cena, LED, nožičky, výroba, záloha, doprava), pod ňou iné rozmery
+ * radu, porovnanie vyhotovení, popis s parametrami a nákresom, akváriá,
+ * ktoré na skrinku sadnú, a časté otázky. Obsahom vychádza z produktových
+ * kariet veľkých akvaristických obchodov, dizajnom z vlastného webu.
+ */
 export default async function ProduktObsah({
   p,
   t,
@@ -26,20 +56,16 @@ export default async function ProduktObsah({
   jazyk: Jazyk;
 }) {
   const tp = t.produkt;
-  /* rozmery bez ceny v cenníku idú na dopyt, nie do košíka */
-  const maCenu = cenaEur(p) !== null;
+  const td = t.detail;
   /* popis a vlastnosti sú v dátach po slovensky — na /en ich skladáme
      zo šablóny pre daný rad, aby sa nemuseli duplikovať pri každom modeli */
   const popis =
     jazyk === "sk" ? p.desc : t.spolocne.radPopis[p.tier].replace("{rozmer}", p.dim);
   const vlastnosti = jazyk === "sk" ? p.features : t.spolocne.radVlastnosti[p.tier];
   const l = (h: string) => odkaz(h, jazyk);
-  // súvisiace: najprv zvyšok radu, potom ostatné
-  const katalog = await nacitajSkrinky();
-  const related = [
-    ...katalog.filter((x: Product) => x.tier === p.tier && x.slug !== p.slug),
-    ...katalog.filter((x: Product) => x.tier !== p.tier),
-  ].slice(0, 3);
+  const [katalog, akvaria] = await Promise.all([nacitajSkrinky(), nacitajAkvaria()]);
+  const cena = cenaEur(p);
+  const otazky = otazkyPreLd(p, t, jazyk);
 
   return (
     <main
@@ -49,17 +75,38 @@ export default async function ProduktObsah({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            name: radText(p.name, jazyk),
-            description: popis,
-            category: "Akvarijné skrinky",
-            brand: { "@type": "Brand", name: "AQUAPRIME" },
-            image: p.decors[0].images.map(
-              (src) => `https://aquaprime.sk${src}`
-            ),
-          }),
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "Product",
+              name: radText(p.name, jazyk),
+              description: popis,
+              category: "Akvarijné skrinky",
+              brand: { "@type": "Brand", name: "AQUAPRIME" },
+              image: p.decors[0].images.map((src) => `https://aquaprime.sk${src}`),
+              width: { "@type": "QuantitativeValue", value: p.w, unitCode: "CMT" },
+              depth: { "@type": "QuantitativeValue", value: p.d, unitCode: "CMT" },
+              height: { "@type": "QuantitativeValue", value: p.h, unitCode: "CMT" },
+              ...(cena !== null && {
+                offers: {
+                  "@type": "Offer",
+                  price: cena,
+                  priceCurrency: "EUR",
+                  availability: "https://schema.org/PreOrder",
+                  url: `https://aquaprime.sk${l(`/skrinky/${p.slug}`)}`,
+                },
+              }),
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: otazky.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+          ]),
         }}
       />
       <section className="section pdetail__top">
@@ -68,7 +115,7 @@ export default async function ProduktObsah({
           <div data-reveal="fade">
             <Drobcek
               cesta={[{ nazov: tp.drobcek, href: l("/skrinky") }, { nazov: radText(p.name, jazyk) }]}
-            jazyk={jazyk}
+              jazyk={jazyk}
             />
           </div>
           <div className="pdetail__grid">
@@ -80,79 +127,41 @@ export default async function ProduktObsah({
               style={{ "--rd": "80ms" } as CSSProperties}
             >
               <span className="pdetail__coll">
-                {radText(p.tierLabel, jazyk)} —{" "}
-                {t.spolocne.radPoznamky[p.tier]}
+                {radText(p.tierLabel, jazyk)} — {t.spolocne.radPoznamky[p.tier]}
               </span>
               <h1 className="pdetail__name">{radText(p.name, jazyk)}</h1>
-              <div className="pdetail__price">
-                {maCenu ? `${tp.cena} ${p.price}` : tp.naDopyt}
-                {p.priceLed && (
-                  <span className="pdetail__price-led">
-                    {tp.sLed} {p.priceLed}
-                  </span>
-                )}
-                {!maCenu && <span className="pdetail__price-led">{tp.naDopytPozn}</span>}
-              </div>
-              <p className="pdetail__desc">{popis}</p>
-              <dl className="pdetail__specs">
-                <div>
-                  <dt>{tp.rozmer}</dt>
-                  <dd>{p.dim}</dd>
-                </div>
-                <div>
-                  <dt>{tp.podorys}</dt>
-                  <dd>{podorysText(p.aquarium, jazyk)}</dd>
-                </div>
-                <div>
-                  <dt>{tp.vyhotovenie}</dt>
-                  <dd>{t.spolocne.radPoznamky[p.tier]}</dd>
-                </div>
-                <div>
-                  <dt>{tp.ram}</dt>
-                  <dd>{tp.ramHodnota}</dd>
-                </div>
-                <div>
-                  <dt>{tp.nozicky}</dt>
-                  <dd>{tp.nozickyHodnota}</dd>
-                </div>
-              </dl>
+
+              <NakupnyPanel key={p.slug} p={p} jazyk={jazyk} />
+
+              <ul className="pdetail__info-riadky">
+                {td.info.map(([nadpis, text], i) => (
+                  <li key={nadpis}>
+                    <span className="pdetail__info-ikona">{INFO_IKONY[i]}</span>
+                    <span>
+                      <b>{nadpis}</b> {text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
               <ul className="pdetail__features">
                 {vlastnosti.map((f) => (
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              {/* nožičky sú voliteľné — prepínač len pri skrinke, ktorá sa dá
-                  kúpiť; pri skrinke na dopyt sa všetko dohodne v dopyte */}
-              {/* voľba nožičiek je pri každej skrinke — pri skrinke s cenou ide
-                  do košíka, pri skrinke na dopyt do predvyplneného dopytu */}
-              <VolbaNoziciek key={p.slug} jazyk={jazyk} maCenu={maCenu} />
-              {/* Rozmery, ktoré klient zatiaľ neocenil, sa nedajú kúpiť —
-                  vedú rovno na dopyt, inak by v košíku skončila nula. */}
-              <div className="pdetail__actions">
-                {maCenu && (
-                  <SkrinkaDoKosika key={p.slug} p={p} popis={tp.doKosika} jazyk={jazyk} />
-                )}
-                <OdkazNaDopyt slug={p.slug} jazyk={jazyk} className={maCenu ? "btn-outline" : "btn-cyan"}>
-                  {tp.opytatSa} <span aria-hidden>→</span>
-                </OdkazNaDopyt>
-              </div>
+              <a href="#parametre" className="pdetail__dalej">
+                {td.parametreTitul} <span aria-hidden>↓</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="sub__cards section">
-        <div className="wrap">
-          <h2 className="sub__cards-title" data-reveal>
-            {tp.suvisiace}
-          </h2>
-          <div className="product-grid">
-            {related.map((r, i) => (
-              <ProductCard key={r.slug} p={r} reveal delay={i * 80} jazyk={jazyk} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <RozmeryRadu p={p} t={t} jazyk={jazyk} katalog={katalog} />
+      <PorovnanieVyhotoveni p={p} t={t} jazyk={jazyk} katalog={katalog} />
+      <PopisAParametre p={p} t={t} jazyk={jazyk} popis={popis} />
+      <AkvariaNaSkrinku p={p} t={t} jazyk={jazyk} akvaria={akvaria} />
+      <CasteOtazky p={p} t={t} jazyk={jazyk} />
     </main>
   );
 }

@@ -55,6 +55,12 @@ export default function DopytForm({ jazyk = "sk" }: { jazyk?: Jazyk }) {
       tp.dopytSkrinka
         .replace("{skrinka}", skrinka.name)
         .replace("{nozicky}", q.get("nozicky") === "1" ? tp.dopytNozicky : "")
+        .replace(
+          "{led}",
+          q.get("led") === "zlta" || q.get("led") === "modra"
+            ? tp.dopytLed.replace("{farba}", SLOVNIKY[jazyk].detail.farba[q.get("led") as "zlta" | "modra"])
+            : ""
+        )
     );
   }, [jazyk, katalog]);
   const rozmerRef = useRef<HTMLInputElement>(null);

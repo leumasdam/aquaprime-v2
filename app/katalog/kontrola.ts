@@ -135,6 +135,29 @@ export function normalizuj(vstup: Product): Product {
   // LED verzia má zmysel len s vlastnou cenou
   if (cenaLed !== null) p.priceLed = textZCeny(cenaLed);
   if (vstup.skryta) p.skryta = true;
+
+  /* vlastný obsah od majiteľa — prázdne riadky sa zahodia, dĺžky sa
+     obmedzia, aby jeden preklep nerozbil stránku */
+  const txt = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max);
+  const seoTitulok = txt(vstup.seoTitulok, 120);
+  const seoPopis = txt(vstup.seoPopis, 320);
+  if (seoTitulok) p.seoTitulok = seoTitulok;
+  if (seoPopis) p.seoPopis = seoPopis;
+  const parametre = (Array.isArray(vstup.parametre) ? vstup.parametre : [])
+    .map((r) => ({ nazov: txt(r?.nazov, 80), hodnota: txt(r?.hodnota, 300) }))
+    .filter((r) => r.nazov && r.hodnota)
+    .slice(0, 30);
+  if (parametre.length) p.parametre = parametre;
+  const texty = (Array.isArray(vstup.texty) ? vstup.texty : [])
+    .map((r) => ({ nadpis: txt(r?.nadpis, 120), text: txt(r?.text, 4000) }))
+    .filter((r) => r.text)
+    .slice(0, 12);
+  if (texty.length) p.texty = texty;
+  const otazky = (Array.isArray(vstup.otazky) ? vstup.otazky : [])
+    .map((r) => ({ otazka: txt(r?.otazka, 200), odpoved: txt(r?.odpoved, 2000) }))
+    .filter((r) => r.otazka && r.odpoved)
+    .slice(0, 20);
+  if (otazky.length) p.otazky = otazky;
   return p;
 }
 

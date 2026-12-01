@@ -26,6 +26,7 @@ type Polozka = {
   druh?: unknown;
   slug?: unknown;
   nozicky?: unknown;
+  led?: unknown;
 };
 
 /** text od klienta do e-mailu — orezaný, nech nikto nepošle román ani nič nenafúkne */

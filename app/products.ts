@@ -69,6 +69,21 @@ export type Product = {
    * až vtedy, keď prejde kontrolou v app/katalog/kontrola.ts.
    */
   skryta?: boolean;
+  /*
+   * Vlastný obsah od majiteľa z administrácie (od 1. 12. 2026). Všetko je
+   * nepovinné a len po slovensky; anglická verzia ho nepreberá. Web ho
+   * vkladá do hotových sekcií detailu, takže vzhľad ostane jednotný.
+   */
+  /** titulok stránky pre vyhľadávače, inak „Skrinka {názov} cm | AQUAPRIME" */
+  seoTitulok?: string;
+  /** popis pre vyhľadávače, inak sa použije začiatok popisu */
+  seoPopis?: string;
+  /** ďalšie riadky do tabuľky parametrov */
+  parametre?: { nazov: string; hodnota: string }[];
+  /** ďalšie odseky s nadpisom pod popisom */
+  texty?: { nadpis: string; text: string }[];
+  /** vlastné otázky a odpovede, idú pred všeobecné */
+  otazky?: { otazka: string; odpoved: string }[];
 };
 
 /* poradie radov na celom webe: klient nechce začínať najdrahším radom */
@@ -5848,5 +5863,19 @@ export function nafoteneDekory(p: Product): Decor[] {
 
 export function cenaEur(p: Product): number | null {
   const n = parseFloat(p.price.replace(/[^\d,.]/g, "").replace(",", "."));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** Farba LED podsvietenia, ktorú si zákazník objednal. */
+export type LedFarba = "zlta" | "modra";
+
+/**
+ * Plná cena skrinky s LED podsvietením, alebo null, keď LED verzia nemá
+ * v cenníku cenu. Bez ceny sa LED objednať nedá (detail ani košík ju
+ * neponúknu a platba ju odmietne), dá sa len vypýtať cez dopyt.
+ */
+export function cenaLedEur(p: Product): number | null {
+  if (!p.priceLed || cenaEur(p) === null) return null;
+  const n = parseFloat(p.priceLed.replace(/[^\d,.]/g, "").replace(",", "."));
   return Number.isFinite(n) && n > 0 ? n : null;
 }

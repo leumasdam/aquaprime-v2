@@ -1284,3 +1284,52 @@ select.kt-vstup {
   height: 18px;
   flex: 0 0 auto;
 }
+
+/* ---------------- ďalší obsah a SEO (RozsirenyObsah) ---------------- */
+.kt-pozn--tlmena {
+  color: var(--ad-dim);
+  line-height: 1.5;
+}
+.kt-pocitadlo {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.6875rem;
+  color: var(--ad-dim);
+  font-variant-numeric: tabular-nums;
+}
+.kt-pocitadlo.is-vela {
+  color: var(--ad-warn);
+}
+.kt-blok {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.02);
+}
+.kt-blok__polia {
+  display: grid;
+  gap: 8px;
+}
+.kt-blok__ovladace {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kt-blok__ovladace button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--ad-line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ad-text);
+  font: inherit;
+  cursor: pointer;
+}
+.kt-blok__ovladace button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

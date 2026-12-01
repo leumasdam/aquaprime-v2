@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { eur, useKosik, type PolozkaKosika } from "../kosik-store";
 import { AQUARIUMS } from "../aquariums";
-import { cenaEur, nafoteneDekory } from "../products";
+import { cenaEur, cenaLedEur, nafoteneDekory, type LedFarba } from "../products";
+import { NOZICKY_PRIPLATOK } from "../nozicky";
 import { useKatalog } from "../katalog/KatalogProvider";
 import { suggestTank } from "../configurator-logic";
 import { odkaz, type Jazyk } from "../jazyk";
@@ -103,12 +104,37 @@ function Udaj({
   );
 }
 
+/** jeden riadok ponuky v košíku */
+type Navrh =
+  | {
+      kluc: string;
+      druh: "pridat";
+      nazov: string;
+      pozn: string;
+      cena: number;
+      obrazok: string;
+      polozka: Omit<PolozkaKosika, "ks">;
+    }
+  | {
+      kluc: string;
+      druh: "led";
+      nazov: string;
+      pozn: string;
+      priplatok: number;
+      obrazok: string | null;
+      povodna: PolozkaKosika;
+      dekorId: string;
+    }
+  | { kluc: string; druh: "nozicky"; nazov: string; pozn: string; povodna: PolozkaKosika };
+
 export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
   const katalog = useKatalog();
   const t = SLOVNIKY[jazyk].kosik;
   const l = (h: string) => odkaz(h, jazyk);
-  const { polozky, suma, pocet, zmenPocet, uber, vyprazdni, pridaj, pripravene } =
+  const { polozky, suma, pocet, zmenPocet, uber, vyprazdni, pridaj, nahrad, pripravene } =
     useKosik();
+  const td = SLOVNIKY[jazyk].detail;
+  const tp = SLOVNIKY[jazyk].produkt;
   const [dorucenie, setDorucenie] = useState<(typeof DORUCENIE)[number]["id"]>("kurier");
   /* Kým nevieme, či je brána zapnutá, držíme prevod — ten funguje vždy.
      Dlaždice s výberom sa ukážu, až keď karta naozaj je k dispozícii. */
@@ -168,10 +194,14 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
     polozky.length > 0 &&
     suhlasOP;
 
-  /* ---- čo sa hodí k tomu, čo je v košíku ---- */
+  /* ---- čo sa hodí k tomu, čo je v košíku ----
+     Od 1. 12. 2026 aj vylepšenia skrinky, ktorá už v košíku je: LED
+     podsvietenie (ak má LED verzia cenu) a nastaviteľné nožičky. Tie
+     položku vymenia, nepridávajú novú. */
   const navrhy = useMemo(() => {
     const vKosiku = new Set(polozky.map((p) => `${p.druh}:${p.slug}`));
-    const out: PolozkaKosika[] = [];
+    const nove: Navrh[] = [];
+    const vylepsenia: Navrh[] = [];
 
     for (const p of polozky) {
       if (p.druh === "skrinka") {
@@ -179,15 +209,49 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
         if (!prod) continue;
         const tank = suggestTank(prod.w, prod.d).best;
         if (tank && !vKosiku.has(`akvarium:${tank.slug}`)) {
-          out.push({
-            id: `akvarium-${tank.slug}-${tank.glass[0].mm}`,
-            druh: "akvarium",
-            slug: tank.slug,
+          nove.push({
+            kluc: `akvarium-${tank.slug}`,
+            druh: "pridat",
             nazov: `${tank.name} cm`,
-            variant: `${tank.vol} · ${t.navrhSadne} ${prod.dim}`,
+            pozn: t.navrhAkvariumPozn.replace("{rozmer}", prod.dim),
             cena: tank.priceValue,
             obrazok: tank.cover,
-            ks: 1,
+            polozka: {
+              id: `akvarium-${tank.slug}-${tank.glass[0].mm}`,
+              druh: "akvarium",
+              slug: tank.slug,
+              nazov: `${tank.name} cm`,
+              variant: `${tank.vol} · ${t.navrhSadne} ${prod.dim}`,
+              cena: tank.priceValue,
+              obrazok: tank.cover,
+            },
+          });
+        }
+
+        // vylepšenia ponúkame len pri prvej skrinke, nech zoznam nenarastie
+        if (vylepsenia.length) continue;
+        const dekor = prod.decors.find((d) => p.id.startsWith(`skrinka-${prod.slug}-${d.id}`));
+        const zaklad = cenaEur(prod);
+        const sLed = cenaLedEur(prod);
+        if (!p.led && sLed !== null && zaklad !== null) {
+          vylepsenia.push({
+            kluc: `led-${p.id}`,
+            druh: "led",
+            nazov: td.podsvietenieVolba,
+            pozn: t.navrhLedPozn.replace("{skrinka}", prod.name),
+            priplatok: sLed - zaklad,
+            obrazok: dekor?.led?.zlta?.[0] ?? dekor?.led?.modra?.[0] ?? null,
+            povodna: p,
+            dekorId: dekor?.id ?? "",
+          });
+        }
+        if (!p.nozicky) {
+          vylepsenia.push({
+            kluc: `nozicky-${p.id}`,
+            druh: "nozicky",
+            nazov: t.navrhNozicky,
+            pozn: t.navrhNozickyPozn.replace("{skrinka}", prod.name),
+            povodna: p,
           });
         }
       } else {
@@ -202,24 +266,59 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
         )[0];
         const dekor = skr ? nafoteneDekory(skr)[0] : undefined;
         if (skr && dekor && !vKosiku.has(`skrinka:${skr.slug}`)) {
-          out.push({
-            id: `skrinka-${skr.slug}-${dekor.id}`,
-            druh: "skrinka",
-            slug: skr.slug,
+          const cena = Number(skr.price.replace(/\D/g, ""));
+          nove.push({
+            kluc: `skrinka-${skr.slug}`,
+            druh: "pridat",
             nazov: skr.name,
-            variant: `${skr.dim} · ${t.navrhUnesie} ${akv.vol} ${t.navrhVody}`,
-            cena: Number(skr.price.replace(/\D/g, "")),
+            pozn: t.navrhSkrinkaPozn.replace("{objem}", akv.vol),
+            cena,
             obrazok: dekor.images[0],
-            ks: 1,
+            polozka: {
+              id: `skrinka-${skr.slug}-${dekor.id}`,
+              druh: "skrinka",
+              slug: skr.slug,
+              nazov: skr.name,
+              variant: `${skr.dim} · ${dekor.name}`,
+              cena,
+              obrazok: dekor.images[0],
+            },
           });
         }
       }
     }
-    // bez duplicít, maximálne dva návrhy
+    // bez duplicít: najviac dva nové kusy a k tomu vylepšenia prvej skrinky
     const videne = new Set<string>();
-    return out.filter((x) => !videne.has(x.id) && videne.add(x.id)).slice(0, 2);
+    return [
+      ...nove.filter((x) => !videne.has(x.kluc) && videne.add(x.kluc)).slice(0, 2),
+      ...vylepsenia,
+    ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [polozky, jazyk, katalog]);
+
+  /** skrinka v košíku → tá istá skrinka s LED danej farby */
+  const sLedom = (n: Extract<Navrh, { druh: "led" }>, farba: LedFarba) => {
+    const p = n.povodna;
+    const casti = p.variant.split(" · ");
+    casti.splice(Math.min(2, casti.length), 0, td.ledVariant.replace("{farba}", td.farba[farba]));
+    nahrad(p.id, {
+      ...p,
+      id: `skrinka-${p.slug}-${n.dekorId}-led-${farba}${p.nozicky ? "-nozicky" : ""}`,
+      variant: casti.join(" · "),
+      cena: p.cena + n.priplatok,
+      led: farba,
+    });
+  };
+  /** skrinka v košíku → tá istá skrinka s nastaviteľnými nožičkami */
+  const sNozickami = (p: PolozkaKosika) => {
+    nahrad(p.id, {
+      ...p,
+      id: `${p.id}-nozicky`,
+      variant: `${p.variant} · ${tp.nozickyVariant}${NOZICKY_PRIPLATOK === null ? ` (${tp.nozickyVariantNaDopyt})` : ""}`,
+      cena: p.cena + (NOZICKY_PRIPLATOK ?? 0),
+      nozicky: true,
+    });
+  };
 
   // je platobná brána nastavená? bez kľúčov ostáva len prevod
   useEffect(() => {
@@ -279,7 +378,13 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
             cislo: data.cislo,
             email: f.email,
             dorucenie,
-            polozky: polozky.map((x) => ({ slug: x.slug, druh: x.druh, ks: x.ks, nozicky: x.nozicky === true })),
+            polozky: polozky.map((x) => ({
+              slug: x.slug,
+              druh: x.druh,
+              ks: x.ks,
+              nozicky: x.nozicky === true,
+              led: x.led,
+            })),
           }),
         }).then((r) => r.json()).catch(() => null);
 
@@ -489,32 +594,59 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
           </div>
         </section>
 
-        {/* krížový predaj — nádrž k skrinke a naopak */}
+        {/* krížový predaj — nádrž k skrinke a naopak, k skrinke aj LED a nožičky */}
         {navrhy.length > 0 && (
           <section className="kos__blok kos__blok--navrh">
             <header className="kos__blok-head">
-              <h2>{t.navrhTitul}</h2>
-              <span className="kos__blok-meta">{t.navrhMeta}</span>
+              <h2>{polozky.some((p) => p.druh === "skrinka") ? t.navrhTitulSkrinka : t.navrhTitul}</h2>
             </header>
             <div className="kos__navrhy">
               {navrhy.map((n) => (
-                <article className="kos__navrh" key={n.id}>
-                  <div className="kos__navrh-foto">
-                    <Image src={n.obrazok} alt="" fill sizes="90px" />
+                <article className="kos__navrh" key={n.kluc}>
+                  <div className={`kos__navrh-foto${"obrazok" in n && n.obrazok ? "" : " kos__navrh-foto--ikona"}`}>
+                    {n.druh === "pridat" || (n.druh === "led" && n.obrazok) ? (
+                      <Image src={n.obrazok as string} alt="" fill sizes="90px" />
+                    ) : n.druh === "led" ? (
+                      <svg viewBox="0 0 24 24" aria-hidden>
+                        <path d="M3 9h18M5 9v3M19 9v3" />
+                        <path d="M7 14l-1.5 3M12 14v3.5M17 14l1.5 3" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" aria-hidden>
+                        <path d="M4 7.5h16v4H4z" />
+                        <path d="M7 11.5v6M17 11.5v6M5.4 18.5h3.2M15.4 18.5h3.2" />
+                      </svg>
+                    )}
                   </div>
                   <div className="kos__navrh-info">
                     <strong>{n.nazov}</strong>
-                    <span>{n.variant}</span>
+                    <span>{n.pozn}</span>
                   </div>
                   <div className="kos__navrh-akcia">
-                    <b>{eur(n.cena)}</b>
-                    <button
-                      type="button"
-                      onClick={() => pridaj({ ...n })}
-                      className="kos__pridaj"
-                    >
-                      {t.pridat}
-                    </button>
+                    {n.druh === "pridat" && (
+                      <>
+                        <b>{eur(n.cena)}</b>
+                        <button type="button" onClick={() => pridaj({ ...n.polozka })} className="kos__pridaj">
+                          {t.pridat}
+                        </button>
+                      </>
+                    )}
+                    {n.druh === "led" && (
+                      <>
+                        <b>+{eur(n.priplatok)}</b>
+                        {(["zlta", "modra"] as LedFarba[]).map((farba) => (
+                          <button key={farba} type="button" onClick={() => sLedom(n, farba)} className="kos__pridaj">
+                            <span className={`kos__ledbod kos__ledbod--${farba}`} aria-hidden />
+                            {td.farbaNazov[farba]}
+                          </button>
+                        ))}
+                      </>
+                    )}
+                    {n.druh === "nozicky" && (
+                      <button type="button" onClick={() => sNozickami(n.povodna)} className="kos__pridaj">
+                        {t.pridat}
+                      </button>
+                    )}
                   </div>
                 </article>
               ))}

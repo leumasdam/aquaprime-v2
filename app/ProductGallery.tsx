@@ -1,6 +1,6 @@
 "use client";
 
-import { jeNahrataFotka } from "./products";
+import { cenaLedEur, jeNahrataFotka } from "./products";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import Lightbox from "./Lightbox";
@@ -47,6 +47,23 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
     const led = q.get("led");
     if (led === "zlta" || led === "modra") setSvetlo(led);
   }, [p]);
+
+  /* Keď sa LED dá objednať, vyberá sa v nákupnom paneli (NakupnyPanel)
+     a galéria len ukáže zodpovedajúce fotky. Vlastný prepínač by bol
+     druhý ovládač tej istej veci. */
+  const ledVPaneli = cenaLedEur(p) !== null;
+  useEffect(() => {
+    if (!ledVPaneli) return;
+    const on = (e: Event) => {
+      const s = (e as CustomEvent).detail;
+      if (s === "bez" || s === "zlta" || s === "modra") {
+        setSvetlo(s);
+        setImgIdx(0);
+      }
+    };
+    window.addEventListener("aq:led", on);
+    return () => window.removeEventListener("aq:led", on);
+  }, [ledVPaneli]);
 
   /* dostupné farby podsvietenia pre tento dekor */
   const svetla = SVETLA.filter((s) => s.id === "bez" || decor.led?.[s.id as "zlta" | "modra"]?.length);
@@ -149,7 +166,7 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
         />
       )}
 
-      {svetla.length > 1 && (
+      {svetla.length > 1 && !ledVPaneli && (
         <div className="pgal__led" role="group" aria-label={tp.podsvietenie}>
           <span className="pgal__led-label">{tp.podsvietenie}</span>
           <div className="pgal__led-vyber">

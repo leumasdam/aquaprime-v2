@@ -1,4 +1,4 @@
-import { najdiProdukt, type Product } from "../../../products";
+import { cenaLedEur, najdiProdukt, type Product } from "../../../products";
 import type { Aquarium } from "../../../aquariums";
 import { NOZICKY_PRIPLATOK } from "../../../nozicky";
 
@@ -8,7 +8,7 @@ import { NOZICKY_PRIPLATOK } from "../../../nozicky";
  * Košík posiela aj ceny, ale pri platbe sa na ne spoľahnúť nedá — kto si
  * upraví požiadavku, zaplatí za skrinku euro. Berieme preto len slug
  * a počet kusov; cenu si dohľadáme sami. Musí to sedieť s tým, ako ju
- * ráta košík (SkrinkaDoKosika, akvaria/[slug]/page.tsx), inak by zákazník
+ * ráta košík (skrinky/NakupnyPanel.tsx, akvaria/[slug]/page.tsx), inak by zákazník
  * videl inú sumu, než akú by zaplatil.
  *
  * Katalóg skriniek dostáva volajúci. Ceny sa menia v administrácii, takže
@@ -22,6 +22,8 @@ export type PolozkaVstup = {
   ks?: unknown;
   /** skrinka s nožičkami — pripočíta sa NOZICKY_PRIPLATOK, kým je známy */
   nozicky?: unknown;
+  /** skrinka s LED podsvietením („zlta" / „modra") — platí sa cena LED verzie */
+  led?: unknown;
 };
 
 export const DOPRAVA_ZDARMA_OD = 500;
@@ -36,6 +38,7 @@ export type PolozkaPrepoctu = {
   /** cena za kus vrátane prípadných nožičiek */
   cena: number;
   nozicky: boolean;
+  led: boolean;
 };
 
 export type Prepocet =
@@ -72,10 +75,17 @@ export function prepocitaj(
     }
 
     let cena: number | null = null;
+    const led = p.led === "zlta" || p.led === "modra";
     if (p.druh === "skrinka") {
       const s = najdiProdukt(katalog, slug);
-      // rovnaký prepis ako v SkrinkaDoKosika — „335 €" → 335
+      // rovnaký prepis ako na detaile (NakupnyPanel) — „335 €" → 335
       if (s) cena = Number(s.price.replace(/[^\d]/g, "")) || null;
+      // LED verzia má vlastnú plnú cenu; bez nej sa LED objednať nedá
+      if (s && led) {
+        const sLed = cenaLedEur(s);
+        if (sLed === null) return { ok: false, dovod: `led_nedostupne:${slug}` };
+        cena = sLed;
+      }
       // príplatok za nožičky, kým ho klient neurčí (null), sa nepočíta —
       // dorieši sa v potvrdení objednávky, presne ako to vidí zákazník v košíku
       if (cena !== null && p.nozicky === true) cena += NOZICKY_PRIPLATOK ?? 0;
@@ -85,7 +95,14 @@ export function prepocitaj(
     if (cena === null) return { ok: false, dovod: `neznamy_tovar:${slug}` };
 
     suma += cena * ks;
-    overene.push({ slug, druh: p.druh as "skrinka" | "akvarium", ks, cena, nozicky: p.nozicky === true });
+    overene.push({
+      slug,
+      druh: p.druh as "skrinka" | "akvarium",
+      ks,
+      cena,
+      nozicky: p.nozicky === true,
+      led: p.druh === "skrinka" && led,
+    });
   }
 
   suma = Math.round(suma * 100) / 100;
