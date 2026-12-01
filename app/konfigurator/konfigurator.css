@@ -25,7 +25,7 @@
   color: var(--cyan);
 }
 .kfx__lead {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--body);
   max-width: 56ch;
@@ -63,12 +63,12 @@
   align-items: center;
   gap: 9px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--ink-90);
 }
 .kfx__n {
   font-family: var(--display);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--cyan);
 }
 
@@ -81,7 +81,7 @@
 .kfx__slider-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body);
 }
 .kfx__slider-v {
@@ -127,7 +127,7 @@
   padding: 10px;
   border: 1px solid var(--line-2);
   border-radius: 7px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--body);
   transition: 0.2s;
 }
@@ -159,13 +159,13 @@
   transition: 0.2s;
 }
 .kfx__tier strong {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--body);
 }
 .kfx__tier span {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--faint);
 }
 .kfx__tier:hover {
@@ -193,7 +193,7 @@
   padding: 9px 6px;
   border: 1px solid var(--line-2);
   border-radius: 7px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   white-space: nowrap;
   color: var(--body);
   font-variant-numeric: tabular-nums;
@@ -201,7 +201,7 @@
 }
 .kfx__size em {
   font-style: normal;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 .kfx__size:hover {
@@ -268,13 +268,13 @@
   box-shadow: 0 0 0 2px #111515, 0 0 0 4px var(--cyan);
 }
 .kfx__pick {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 
 /* akvárium na skrinku */
 .kfx__note {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.55;
   color: var(--faint);
 }
@@ -294,7 +294,7 @@
   gap: 4px 8px;
 }
 .kfx__tank-tag {
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -302,11 +302,11 @@
 }
 .kfx__tank-head strong {
   font-family: var(--display);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--ink-90);
 }
 .kfx__tank-vol {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--body-dim);
 }
 .kfx__selectwrap {
@@ -315,7 +315,7 @@
   gap: 4px;
 }
 .kfx__note--tight {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -323,7 +323,7 @@
   overflow: hidden;
 }
 .kfx__selectwrap > span {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -332,7 +332,7 @@
 .kfx__select {
   width: 100%;
   padding: 8px 10px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-family: inherit;
   color: var(--ink-soft);
   background: rgba(12, 16, 15, 0.85);
@@ -352,7 +352,7 @@
 .kfx__load-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--faint);
 }
 .kfx__load-top b {
@@ -388,7 +388,7 @@
   gap: 12px;
 }
 .kfx__sumrow span {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -402,7 +402,7 @@
   font-variant-numeric: tabular-nums;
 }
 .kfx__sumrow--ask {
-  font-size: 0.875rem !important;
+  font-size: 0.9375rem !important;
   font-weight: 600 !important;
   color: var(--body-dim) !important;
 }
@@ -422,7 +422,7 @@
 }
 .kfx__price-l {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
@@ -435,7 +435,7 @@
   font-variant-numeric: tabular-nums;
 }
 .kfx__price-n {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 .kfx__send {
@@ -467,7 +467,7 @@
   border-radius: 7px;
   color: var(--ink);
   font-family: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   transition: border-color 0.2s;
 }
 .kfx__input::placeholder {
@@ -478,7 +478,7 @@
   border-color: var(--cyan);
 }
 .kfx__done {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body);
   padding: 14px;
@@ -543,7 +543,7 @@
 }
 .kfx__toggle button {
   padding: 7px 16px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--faint);
 }
@@ -556,7 +556,7 @@
   top: 5px;
   left: 0;
   z-index: 2;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -573,7 +573,7 @@
   right: 0;
   z-index: 2;
   text-align: center;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--faint);
 }
 
@@ -600,12 +600,12 @@
 }
 .kf__trustitem strong {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-90);
   margin-bottom: 3px;
 }
 .kf__trustitem span {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--faint);
 }

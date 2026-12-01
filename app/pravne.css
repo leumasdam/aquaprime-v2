@@ -9,7 +9,7 @@
   max-width: 760px;
 }
 .pravne__eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(230, 233, 229, 0.45);
@@ -22,7 +22,7 @@
   margin: 0 0 10px;
 }
 .pravne__meta {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: rgba(230, 233, 229, 0.45);
   margin: 0 0 28px;
 }
@@ -31,7 +31,7 @@
   background: rgba(232, 160, 71, 0.07);
   border-radius: var(--r-md);
   padding: 14px 18px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: rgba(230, 233, 229, 0.8);
   margin-bottom: 40px;
@@ -56,7 +56,7 @@
 }
 .pravne__body p,
 .pravne__body li {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.75;
   color: rgba(230, 233, 229, 0.78);
 }

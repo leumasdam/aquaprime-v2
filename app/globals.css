@@ -178,7 +178,7 @@ video:not([controls])::-webkit-media-controls-panel {
 .eyebrow {
   font-family: var(--ui);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -233,7 +233,7 @@ video:not([controls])::-webkit-media-controls-panel {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
   /* odstup drží drobček sám, nie obal — inak sa na detaile produktu lepí
      na obsah, lebo tam okolo neho žiadny obal nie je */
@@ -313,7 +313,7 @@ video:not([controls])::-webkit-media-controls-panel {
   border-radius: var(--r-pill);
   background: var(--cyan);
   color: #032630;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -349,7 +349,7 @@ video:not([controls])::-webkit-media-controls-panel {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.9);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.3;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -451,7 +451,7 @@ video:not([controls])::-webkit-media-controls-panel {
 }
 .nav__link {
   font-weight: 400;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: rgba(230, 233, 229, 0.66);
@@ -470,7 +470,7 @@ video:not([controls])::-webkit-media-controls-panel {
   border: 1px solid var(--cyan);
   border-radius: var(--r-sm);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -498,7 +498,7 @@ video:not([controls])::-webkit-media-controls-panel {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   white-space: nowrap;
   color: rgba(219, 222, 218, 0.72);
@@ -569,7 +569,7 @@ video:not([controls])::-webkit-media-controls-panel {
   padding: 7px 12px;
   border-radius: 4px;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.1em;
   white-space: nowrap;
   color: rgba(219, 222, 218, 0.6);
@@ -619,7 +619,7 @@ video:not([controls])::-webkit-media-controls-panel {
   gap: 14px;
 }
 .jazyk--mobil .jazyk__popis {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -631,7 +631,7 @@ video:not([controls])::-webkit-media-controls-panel {
 .jazyk--mobil .jazyk__opt {
   padding: 9px 16px;
   border: 1px solid var(--line);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 .jazyk--mobil .jazyk__opt:not(.is-on) {
   padding-left: 16px;
@@ -731,7 +731,7 @@ video:not([controls])::-webkit-media-controls-panel {
 }
 .hero__eyebrow {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(222, 225, 221, 0.62);
@@ -757,7 +757,7 @@ video:not([controls])::-webkit-media-controls-panel {
   margin-bottom: 24px;
 }
 .hero__body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: rgba(220, 225, 220, 0.68);
   max-width: 488px;
@@ -772,7 +772,7 @@ video:not([controls])::-webkit-media-controls-panel {
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--r-sm);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.86);
@@ -841,7 +841,7 @@ video:not([controls])::-webkit-media-controls-panel {
 }
 .value__label {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: rgba(220, 210, 188, 0.78);
@@ -871,7 +871,7 @@ video:not([controls])::-webkit-media-controls-panel {
   margin-bottom: 18px;
 }
 .collections__intro {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--body);
   max-width: 58ch;
@@ -939,7 +939,7 @@ video:not([controls])::-webkit-media-controls-panel {
 .collection-card__text::after {
   content: "ZOBRAZIŤ V KATALÓGU →";
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: rgba(0, 154, 192, 0.82);
   margin-top: 8px;
@@ -959,7 +959,7 @@ video:not([controls])::-webkit-media-controls-panel {
 }
 .collection-card__sub {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(212, 212, 212, 0.6);
@@ -1023,7 +1023,7 @@ video:not([controls])::-webkit-media-controls-panel {
 }
 .module__label {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -1035,7 +1035,7 @@ video:not([controls])::-webkit-media-controls-panel {
   color: rgba(247, 246, 242, 0.97);
 }
 .module__text {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: rgba(231, 233, 233, 0.76);
   max-width: 34ch;
@@ -1046,7 +1046,7 @@ video:not([controls])::-webkit-media-controls-panel {
   gap: 10px;
   margin-top: 6px;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -1090,7 +1090,7 @@ video:not([controls])::-webkit-media-controls-panel {
     font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.55rem);
   }
   .module__text {
-    font-size: 0.78125rem;
+    font-size: 0.875rem;
     line-height: 1.55;
   }
 }
@@ -1152,7 +1152,7 @@ video:not([controls])::-webkit-media-controls-panel {
     padding: clamp(20px, 1.4vw, 32px);
   }
   .module__label {
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
   .module__title {
     text-transform: uppercase;
@@ -1161,12 +1161,12 @@ video:not([controls])::-webkit-media-controls-panel {
     line-height: 1.2;
   }
   .module__text {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     line-height: 1.55;
     max-width: 40ch;
   }
   .module__cta {
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
 }
 /* Pod 1500 px je textový stĺpec úzky a popis ho len upcháva — zostane
@@ -1220,7 +1220,7 @@ video:not([controls])::-webkit-media-controls-panel {
   margin-bottom: 18px;
 }
 .configurator__body {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
   color: rgba(223, 228, 223, 0.54);
   margin-bottom: 28px;
@@ -1236,7 +1236,7 @@ video:not([controls])::-webkit-media-controls-panel {
   background: var(--cyan-btn);
   border-radius: var(--r-sm);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   /* tmavý text na tyrkysovej má kontrast 5,6 : 1; biely len 3,0 : 1 */
@@ -1283,17 +1283,17 @@ button:disabled:hover {
   left: 20px;
   top: 18px;
   font-family: var(--display);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: rgba(0, 154, 192, 0.7);
 }
 .config-option__title {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink-90);
   margin-bottom: 5px;
 }
 .config-option__body {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 .config-preview {
@@ -1307,7 +1307,7 @@ button:disabled:hover {
 }
 .config-preview__label {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--dim);
@@ -1371,7 +1371,7 @@ button:disabled:hover {
   margin-bottom: 16px;
 }
 .reviews__intro {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: rgba(223, 228, 223, 0.52);
   max-width: 40ch;
@@ -1420,7 +1420,7 @@ button:disabled:hover {
   border: 1px solid var(--line);
   background: transparent;
   color: rgba(247, 246, 242, 0.85);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -1446,25 +1446,25 @@ button:disabled:hover {
 }
 .review-card__stars {
   letter-spacing: 4px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: rgba(80, 199, 231, 0.82);
   margin-bottom: 16px;
 }
 .review-card__quote {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: rgba(240, 239, 235, 0.74);
   margin-bottom: auto;
 }
 .review-card__name {
   font-family: var(--display);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: rgba(242, 238, 232, 0.84);
   margin-top: 20px;
 }
 .review-card__meta {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   color: rgba(143, 155, 159, 0.6);
   margin-top: 4px;
@@ -1486,7 +1486,7 @@ button:disabled:hover {
 }
 .proof__eyebrow {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -1503,7 +1503,7 @@ button:disabled:hover {
   max-width: 18ch;
 }
 .proof__body {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--body);
   max-width: 52ch;
@@ -1538,13 +1538,13 @@ button:disabled:hover {
 }
 .stat-card__label {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 .stat-card__sub {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--faint);
   margin-top: 2px;
 }
@@ -1578,7 +1578,7 @@ button:disabled:hover {
   align-items: center;
   gap: 12px;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -1788,7 +1788,7 @@ button:disabled:hover {
 .turntable__hint {
   text-align: center;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
@@ -1853,7 +1853,7 @@ button:disabled:hover {
 .clabel {
   position: absolute;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-90);
@@ -1897,7 +1897,7 @@ button:disabled:hover {
   backdrop-filter: blur(6px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #eef0f0;
@@ -1948,13 +1948,13 @@ button:disabled:hover {
   inset: auto 0 0 0;
   padding: 26px 16px 12px;
   background: linear-gradient(to top, rgba(11, 14, 12, 0.92), transparent);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 .construct__edge-tag {
   display: block;
   font-weight: 600;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--cyan);
   margin-bottom: 4px;
@@ -1974,7 +1974,7 @@ button:disabled:hover {
     gap: 18px;
   }
   .callout {
-    font-size: 0.5rem;
+    font-size: 0.75rem;
     padding: 6px 10px;
   }
   .construct__edge {
@@ -2018,7 +2018,7 @@ button:disabled:hover {
 }
 .pathways__eyebrow {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -2035,7 +2035,7 @@ button:disabled:hover {
   max-width: 20ch;
 }
 .pathways__lead {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--body);
   max-width: 60ch;
@@ -2049,7 +2049,7 @@ button:disabled:hover {
 }
 .navbar-echo__label {
   font-weight: 600;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
@@ -2063,7 +2063,7 @@ button:disabled:hover {
 }
 .navbar-echo__item {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -2125,7 +2125,7 @@ button:disabled:hover {
 }
 .pathway__tag {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
@@ -2140,7 +2140,7 @@ button:disabled:hover {
   margin-bottom: 12px;
 }
 .pathway__desc {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: var(--body);
   margin-bottom: 22px;
@@ -2161,7 +2161,7 @@ button:disabled:hover {
   border: 1px solid var(--line-2);
   border-radius: var(--r-sm);
   font-weight: 600;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -2173,7 +2173,7 @@ button:disabled:hover {
 }
 .pathway__url {
   font-weight: 500;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--faint);
 }
@@ -2188,7 +2188,7 @@ button:disabled:hover {
 }
 .final__eyebrow {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -2223,19 +2223,19 @@ button:disabled:hover {
 }
 .final-review__stars {
   letter-spacing: 2px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: rgba(80, 199, 231, 0.82);
   margin-bottom: 14px;
 }
 .final-review__quote {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body);
   margin-bottom: auto;
 }
 .final-review__who {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   margin-top: 20px;
@@ -2257,7 +2257,7 @@ button:disabled:hover {
   margin-bottom: 14px;
 }
 .final-cta__body {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body);
   margin-bottom: auto;
@@ -2301,7 +2301,7 @@ button:disabled:hover {
 .footer-cell__title {
   font-family: var(--ui);
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   line-height: 1;
@@ -2309,7 +2309,7 @@ button:disabled:hover {
 }
 .footer-cell__sub {
   font-family: var(--ui);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   color: #66716d;
 }
@@ -2345,7 +2345,7 @@ button:disabled:hover {
   border: none;
   outline: none;
   padding: 0 14px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--ink);
 }
 .newsletter input::placeholder {
@@ -2355,7 +2355,7 @@ button:disabled:hover {
   width: 40px;
   height: 100%;
   color: rgba(216, 216, 216, 0.7);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   border-left: 1px solid rgba(43, 48, 46, 0.8);
 }
 /* oddeľovač + wordmark a navigácia */
@@ -2386,7 +2386,7 @@ button:disabled:hover {
 .footer__nav a {
   font-family: var(--ui);
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.155em;
   text-transform: uppercase;
   line-height: 1;
@@ -2417,7 +2417,7 @@ button:disabled:hover {
 .footer__legal span,
 .footer__legal a {
   font-family: var(--ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   line-height: 1.3;
   color: #7f8a86;
   text-decoration: none;
@@ -2431,7 +2431,7 @@ button:disabled:hover {
 .footer__made {
   font-family: var(--ui);
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 1;
@@ -2595,7 +2595,7 @@ button:disabled:hover {
   margin-bottom: 10px;
 }
 .catalog__sublead {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body);
   max-width: 60ch;
@@ -2625,13 +2625,13 @@ button:disabled:hover {
 }
 .filter__label {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cyan);
 }
 .filter__opts {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 .filter__chev {
@@ -2647,7 +2647,7 @@ button:disabled:hover {
   padding: 12px 18px;
   background: none;
   color: var(--faint);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 .filter--reset:hover {
   color: var(--ink);
@@ -2713,7 +2713,7 @@ button:disabled:hover {
   margin-bottom: 16px;
 }
 .why-frame__body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--body);
   max-width: 52ch;
@@ -2730,12 +2730,12 @@ button:disabled:hover {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body);
 }
 .why-frame__points strong {
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-90);
 }
 
@@ -2759,7 +2759,7 @@ button:disabled:hover {
   max-width: 22ch;
 }
 .catalog__cta-body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--body);
   max-width: 46ch;
@@ -2804,7 +2804,7 @@ button:disabled:hover {
 
 @media (max-width: 640px) {
   body {
-    font-size: 14px;
+    font-size: 15px;
   }
   .collection-cards,
   .review-cards {
@@ -3126,7 +3126,7 @@ button:disabled:hover {
 .sub__main-label {
   display: inline-block;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
@@ -3140,7 +3140,7 @@ button:disabled:hover {
   margin-bottom: 18px;
 }
 .sub__main-body {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--body);
   margin-bottom: 30px;
@@ -3157,7 +3157,7 @@ button:disabled:hover {
   gap: 18px;
   padding: 20px 4px;
   border-top: 1px solid var(--line);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body);
   transition: padding-left var(--t-slow) var(--ease), border-color var(--t-slow);
@@ -3171,7 +3171,7 @@ button:disabled:hover {
 }
 .sub__point-n {
   font-family: var(--display);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--accent);
   flex: none;
   padding-top: 2px;
@@ -3179,7 +3179,7 @@ button:disabled:hover {
 .sub__point strong {
   display: block;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--ink-90);
   margin-bottom: 3px;
 }
@@ -3233,7 +3233,7 @@ button:disabled:hover {
 .sub__card-tag {
   display: inline-block;
   font-weight: 600;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
@@ -3246,7 +3246,7 @@ button:disabled:hover {
   margin-bottom: 10px;
 }
 .sub__card-body {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body);
 }
@@ -3291,7 +3291,7 @@ button:disabled:hover {
   max-width: 24ch;
 }
 .sub__cta-body {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--body);
   max-width: 48ch;
@@ -3395,7 +3395,7 @@ button:disabled:hover {
 .dopyt__trust li {
   display: flex;
   gap: 12px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--body);
 }
@@ -3403,7 +3403,7 @@ button:disabled:hover {
   display: block;
   color: var(--ink-90);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
 }
 .dopyt__trust-dot {
   width: 7px;
@@ -3435,13 +3435,13 @@ button:disabled:hover {
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--ink-90);
   margin-bottom: 14px;
 }
 .dopyt__n {
   font-family: var(--display);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--cyan);
 }
 .dopyt__chips {
@@ -3454,7 +3454,7 @@ button:disabled:hover {
   border: 1px solid var(--line-2);
   border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.015);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body);
   transition: border-color var(--t-base), color var(--t-base), background var(--t-base), transform var(--t-base) var(--ease);
 }
@@ -3472,7 +3472,7 @@ button:disabled:hover {
 .dopyt__input {
   width: 100%;
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--line-2);
@@ -3520,7 +3520,7 @@ button:disabled:hover {
   align-self: flex-start;
 }
 .dopyt__note {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--faint);
   line-height: 1.5;
 }
@@ -3549,7 +3549,7 @@ button:disabled:hover {
   margin-bottom: 10px;
 }
 .dopyt__done-body {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--body);
   max-width: 36ch;
   margin: 0 auto;
@@ -3595,7 +3595,7 @@ button:disabled:hover {
 .hero__scroll-txt {
   writing-mode: vertical-rl;
   font-weight: 600;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--faint);
@@ -3949,7 +3949,7 @@ button:focus-visible {
   border-radius: var(--r-xs);
   background: rgba(11, 14, 12, 0.72);
   border: 1px solid rgba(255, 214, 160, 0.38);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3972,7 +3972,7 @@ button:focus-visible {
   left: 12px;
   z-index: 2;
   font-weight: 600;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #fff;
@@ -4036,12 +4036,12 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 .product__specs i {
   font-style: normal;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--faint);
@@ -4056,13 +4056,13 @@ button:focus-visible {
 }
 .product__price {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--cyan);
 }
 /* pri LED filtre karta ukazuje cenu s podsvietením — treba to povedať */
 .product__price-pozn {
   margin-left: 6px;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-style: normal;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -4071,7 +4071,7 @@ button:focus-visible {
 }
 /* „Cena na dopyt" je veta, nie číslo — tichšia, nech neprekričí názov */
 .product__price--ask {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--body-dim);
   letter-spacing: 0.01em;
@@ -4081,7 +4081,7 @@ button:focus-visible {
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -4105,7 +4105,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--faint);
   margin-bottom: clamp(24px, 3vw, 40px);
 }
@@ -4252,14 +4252,14 @@ button:focus-visible {
   margin-bottom: 10px;
 }
 .pgal__decor-label {
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--faint);
 }
 .pgal__decor-name {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-90);
 }
 .pgal__decors {
@@ -4287,7 +4287,7 @@ button:focus-visible {
 }
 .pgal__note {
   margin-top: 10px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 /* výrazný badge na fotke, keď je z iného rozmeru (zdedený dekor) */
@@ -4300,7 +4300,7 @@ button:focus-visible {
   border-radius: var(--r-xs);
   background: rgba(11, 14, 12, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -4344,7 +4344,7 @@ button:focus-visible {
   border-radius: var(--r-xs);
 }
 .pgal__prazdno-text {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4373,7 +4373,7 @@ button:focus-visible {
 .pgal__led-label {
   display: block;
   margin-bottom: 10px;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -4396,7 +4396,7 @@ button:focus-visible {
   border-radius: var(--r-pill);
   background: none;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   cursor: pointer;
   transition: background var(--t-base), color var(--t-base);
@@ -4421,14 +4421,14 @@ button:focus-visible {
 .pdetail__nozicky-pozn {
   margin: 10px 0 0;
   max-width: 46ch;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--ink-soft);
 }
 .pdetail__coll {
   display: inline-block;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
@@ -4450,12 +4450,12 @@ button:focus-visible {
 .pdetail__price-led {
   display: block;
   margin-top: 2px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--body-dim);
 }
 .pdetail__desc {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--body);
   margin-bottom: 28px;
@@ -4476,7 +4476,7 @@ button:focus-visible {
   padding: 16px 20px;
 }
 .pdetail__specs dt {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4497,7 +4497,7 @@ button:focus-visible {
 .pdetail__features li {
   position: relative;
   padding-left: 22px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 .pdetail__features li::before {
@@ -4528,7 +4528,7 @@ button:focus-visible {
   margin-right: auto;
 }
 .pdetail__story-inner p {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--body);
 }
@@ -4556,7 +4556,7 @@ button:focus-visible {
   margin: 0 0 18px;
 }
 .nakup__plus {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   opacity: 0.72;
   font-variant-numeric: tabular-nums;
 }
@@ -4576,7 +4576,7 @@ button:focus-visible {
   align-items: start;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body);
 }
@@ -4597,7 +4597,7 @@ button:focus-visible {
 .pdetail__dalej {
   display: inline-flex;
   gap: 8px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -4629,7 +4629,7 @@ button:focus-visible {
 }
 .dsek__lead {
   max-width: 62ch;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--body);
   margin-bottom: clamp(20px, 2.5vw, 32px);
@@ -4643,7 +4643,7 @@ button:focus-visible {
 }
 .dsek__vsetky {
   margin-bottom: clamp(20px, 2.5vw, 32px);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -4710,13 +4710,13 @@ button:focus-visible {
   stroke: var(--cyan-led);
 }
 .rozmer__dim {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-90);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 .rozmer__cena {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--cyan);
   white-space: nowrap;
@@ -4735,7 +4735,7 @@ button:focus-visible {
   width: 100%;
   min-width: 620px;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 .porov th,
 .porov td {
@@ -4753,7 +4753,7 @@ button:focus-visible {
   background: var(--card);
   text-align: left;
   font-weight: 500;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
   white-space: nowrap;
 }
@@ -4776,7 +4776,7 @@ button:focus-visible {
 .porov__pozn {
   display: block;
   margin-top: 3px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 .porov__pozn--iny {
@@ -4823,14 +4823,14 @@ button:focus-visible {
   padding: 10px 16px;
 }
 .porov__tu {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cyan);
 }
 .porov__nevyraba {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 
@@ -4846,7 +4846,7 @@ button:focus-visible {
   white-space: pre-line;
   max-width: 62ch;
   margin-bottom: 14px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.8;
   color: var(--body);
 }
@@ -4881,7 +4881,7 @@ button:focus-visible {
 }
 .parametre__tab dt {
   padding-top: 3px;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -4889,7 +4889,7 @@ button:focus-visible {
 }
 .parametre__tab dd {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--ink-90);
 }
@@ -4932,11 +4932,11 @@ button:focus-visible {
 }
 .nakres__kota text {
   fill: var(--cyan-led);
-  font-size: 12px;
+  font-size: 14px;
 }
 .nakres__popis {
   fill: var(--faint);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -4972,7 +4972,7 @@ button:focus-visible {
   padding: 4px 8px;
   border-radius: var(--r-xs);
   background: rgba(14, 17, 16, 0.82);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -4995,7 +4995,7 @@ button:focus-visible {
   color: var(--ink-90);
 }
 .akvnas__meta {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 .akvnas__spodok {
@@ -5013,7 +5013,7 @@ button:focus-visible {
 }
 .akvnas__spodok .dokosika {
   padding: 10px 14px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
 }
 
 /* ---- časté otázky ---- */
@@ -5037,7 +5037,7 @@ button:focus-visible {
   padding: 18px 0;
   list-style: none;
   cursor: pointer;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-90);
 }
 .otazka summary::-webkit-details-marker {
@@ -5069,7 +5069,7 @@ button:focus-visible {
   white-space: pre-line;
   max-width: 68ch;
   margin: 0 0 18px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.75;
   color: var(--body);
 }
@@ -5107,10 +5107,10 @@ button:focus-visible {
   .porov {
     min-width: 0;
     table-layout: fixed;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .porov__roh {
-    width: 27%;
+    width: 24%;
   }
   .porov th,
   .porov td {
@@ -5120,7 +5120,7 @@ button:focus-visible {
   .porov__roh {
     position: static;
     white-space: normal;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     padding-left: 12px;
   }
   .porov thead .sikona {
@@ -5128,25 +5128,25 @@ button:focus-visible {
     margin-bottom: 8px;
   }
   .porov__rad {
-    font-size: 0.875rem;
-    letter-spacing: 0.02em;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
   }
   .porov__pozn {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
   .porov__cena td {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
   .porov__btn {
     padding: 8px 4px;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.08em;
   }
   .porov__btn span {
     display: none;
   }
   .porov__tu {
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
   .nakup .pdetail__actions > * {
@@ -5217,12 +5217,12 @@ button:focus-visible {
 }
 .chipbtn--size {
   padding: 8px 14px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 .catalog__empty {
   padding: 30px 0 6px;
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   max-width: 52ch;
 }
 .catalog__empty a {
@@ -5256,7 +5256,7 @@ button:focus-visible {
 }
 
 .footer__news-ok {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--cyan);
   padding: 10px 0;
   animation: heroIn 0.4s var(--ease) both;
@@ -5280,7 +5280,7 @@ button:focus-visible {
   background: var(--cyan);
   color: #032630;
   font-weight: 600;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   border-radius: var(--r-xs);
   transform: translateY(-150%);
   transition: transform var(--t-base) var(--ease);
@@ -5306,7 +5306,7 @@ button:focus-visible {
 }
 .construct__link {
   position: relative;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body);
   transition: color var(--t-base) var(--ease);
 }
@@ -5471,7 +5471,7 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -5494,7 +5494,7 @@ button:focus-visible {
   color: var(--cyan);
 }
 .cfg__lead {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--body);
   max-width: 52ch;
@@ -5535,7 +5535,7 @@ button:focus-visible {
   gap: 8px;
 }
 .cfg__opt--size {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   padding: 9px 8px;
   font-variant-numeric: tabular-nums;
 }
@@ -5546,7 +5546,7 @@ button:focus-visible {
   gap: 8px;
 }
 .cfg__detail {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -5557,7 +5557,7 @@ button:focus-visible {
 /* počet výsledkov nad mriežkou */
 .catalog__count {
   margin-bottom: 14px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -5581,7 +5581,7 @@ button:focus-visible {
 .cabsvg__dim text {
   fill: rgba(230, 233, 229, 0.62);
   font-family: var(--ui);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -5609,7 +5609,7 @@ button:focus-visible {
 .cfg__toggle button {
   padding: 7px 18px;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.1em;
   color: var(--faint);
   transition: background var(--t-base), color var(--t-base);
@@ -5620,7 +5620,7 @@ button:focus-visible {
 }
 .cfg__dimtag {
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -5640,7 +5640,7 @@ button:focus-visible {
 }
 .cfg__hint {
   margin-top: 10px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: var(--faint);
   text-align: center;
   line-height: 1.4;
@@ -5746,12 +5746,12 @@ button:focus-visible {
   align-items: center;
   gap: 9px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--ink-90);
 }
 .cfg__n {
   font-family: var(--display);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: var(--cyan);
 }
 .cfg__slider {
@@ -5762,7 +5762,7 @@ button:focus-visible {
 .cfg__slider-top {
   display: flex;
   justify-content: space-between;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body);
 }
 .cfg__slider-val {
@@ -5830,7 +5830,7 @@ button:focus-visible {
   box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan);
 }
 .cfg__pick {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--ink-soft);
 }
 .cfg__feet-opts {
@@ -5842,7 +5842,7 @@ button:focus-visible {
   padding: 11px 14px;
   border: 1px solid var(--line-2);
   border-radius: var(--r-sm);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body);
   transition: border-color var(--t-base), color var(--t-base), background var(--t-base);
 }
@@ -5873,7 +5873,7 @@ button:focus-visible {
 }
 .cfg__price-label {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
@@ -5887,7 +5887,7 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .cfg__price-note {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 .cfg__submit {
@@ -5988,7 +5988,7 @@ button:focus-visible {
   top: 46%;
   transform: translateY(-50%) rotate(180deg);
   writing-mode: vertical-rl;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.34em;
   color: rgba(213, 217, 212, 0.42);
@@ -6016,7 +6016,7 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(221, 225, 227, 0.6);
@@ -6044,7 +6044,7 @@ button:focus-visible {
   color: var(--cyan);
 }
 .hero__body {
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   line-height: 1.62;
   color: rgba(214, 221, 222, 0.66);
   max-width: 446px;
@@ -6065,7 +6065,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: rgba(234, 237, 233, 0.82);
@@ -6075,7 +6075,7 @@ button:focus-visible {
   color: var(--cyan);
 }
 .hero__ghost-ico {
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1;
 }
 
@@ -6194,7 +6194,7 @@ button:focus-visible {
 }
 .hfeat__t {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.09em;
   color: var(--ink-90);
@@ -6202,7 +6202,7 @@ button:focus-visible {
 }
 .hfeat__s {
   display: block;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: rgba(213, 217, 212, 0.5);
 }
@@ -6324,7 +6324,7 @@ button:focus-visible {
 .hero__scroll-word {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.32em;
   color: rgba(213, 217, 212, 0.5);
@@ -6335,7 +6335,7 @@ button:focus-visible {
   background: linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
 }
 .hero__scroll-arr {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   color: rgba(213, 217, 212, 0.5);
   line-height: 1;
 }
@@ -6346,7 +6346,7 @@ button:focus-visible {
   right: clamp(36px, 8.5vw, 150px);
   top: 29%;
   z-index: 2;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: rgba(225, 228, 224, 0.55);
@@ -6360,7 +6360,7 @@ button:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.32);
   color: rgba(247, 246, 242, 0.95);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.12em;
   transition: border-color var(--t-base) var(--ease), color var(--t-base) var(--ease),
     background var(--t-base) var(--ease);
@@ -6375,7 +6375,7 @@ button:focus-visible {
   align-items: center;
   padding: 0 16px;
   border-left: 1px solid rgba(255, 255, 255, 0.32);
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: border-color var(--t-base) var(--ease);
 }
 .hero__btn:hover {
@@ -6392,7 +6392,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   color: rgba(234, 237, 233, 0.85);
@@ -6415,7 +6415,7 @@ button:focus-visible {
 @media (max-width: 767px) {
   .hero__btn {
     height: 42px;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
   .hero__btn-label {
@@ -6423,7 +6423,7 @@ button:focus-visible {
   }
   .hero__btn-arr {
     padding: 0 12px;
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
   /* Na mobile stoja tlačidlá pod sebou cez celú šírku, a vtedy rozdielny
      tvar ruší. Druhé dostane rovnakú krabicu aj delený segment, len s tlmeným
@@ -6432,7 +6432,7 @@ button:focus-visible {
     height: 42px;
     gap: 0;
     padding: 0;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     border: 1px solid rgba(255, 255, 255, 0.16);
     align-items: stretch;
@@ -6549,7 +6549,7 @@ button:focus-visible {
 .ctile__label {
   display: block;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--cyan);
   margin-bottom: 10px;
@@ -6563,7 +6563,7 @@ button:focus-visible {
   margin-bottom: 9px;
 }
 .ctile__desc {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body);
   max-width: 46ch;
@@ -6574,7 +6574,7 @@ button:focus-visible {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.1em;
   color: var(--cyan);
   transition: gap var(--t-base) var(--ease);
@@ -6878,7 +6878,7 @@ button:focus-visible {
   line-height: 1;
 }
 .ccard__sub {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -6928,7 +6928,7 @@ button:focus-visible {
   margin-bottom: 10px;
 }
 .featured__lead {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--body);
   max-width: 46ch;
@@ -6938,7 +6938,7 @@ button:focus-visible {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -7012,7 +7012,7 @@ button:focus-visible {
   }
   .hero__eyebrow {
     display: block;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.16em;
     line-height: 1.6;
     margin-bottom: 16px;
@@ -7029,7 +7029,7 @@ button:focus-visible {
     margin-bottom: 16px;
   }
   .hero__body {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.6;
     max-width: 100%;
     margin-bottom: 24px;
@@ -7103,7 +7103,7 @@ button:focus-visible {
     z-index: 3;
     height: 30px;
     padding-inline: var(--pad);
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -7359,7 +7359,7 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
@@ -7380,7 +7380,7 @@ button:focus-visible {
   max-width: 30ch;
 }
 .safety__body {
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--body);
   max-width: 46ch;
@@ -7478,7 +7478,7 @@ button:focus-visible {
   line-height: 1;
 }
 .sstat__label {
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -7804,7 +7804,7 @@ button:focus-visible {
 .vhero__eyebrow {
   font-family: var(--ui);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -7846,7 +7846,7 @@ button:focus-visible {
   gap: 8px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--cyan);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--ink);
   transition: color var(--t-base) var(--ease), border-color var(--t-base) var(--ease),
@@ -7904,13 +7904,13 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.35;
   color: var(--body-dim);
 }
 .vhero__ftext b {
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-90);
 }
 /* indikátor SCROLL preberá štýl z úvodnej stránky, len na väčších plochách */
@@ -7960,7 +7960,7 @@ button:focus-visible {
     color: var(--cyan);
   }
   .vhero__ftext {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.4;
   }
   .vhero__ftext b {
@@ -8086,7 +8086,7 @@ button:focus-visible {
     border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: 0;
     font-family: var(--ui);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -8105,7 +8105,7 @@ button:focus-visible {
     padding: 0 16px;
     border-left: 1px solid rgba(255, 255, 255, 0.32);
     color: inherit;
-    font-size: 0.95rem;
+    font-size: 1rem;
     transition: border-color var(--t-base) var(--ease);
   }
   .vhero__odkaz:hover {
@@ -8147,12 +8147,12 @@ button:focus-visible {
     gap: 12px clamp(18px, 3vw, 30px);
   }
   .vhero__odkaz {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     gap: 8px;
     padding-bottom: 6px;
   }
   .vhero__odkaz > span:not(.vhero__odkaz-text) {
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 }
 
@@ -8269,7 +8269,7 @@ button:focus-visible {
   top: clamp(160px, 22vh, 260px);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -8296,7 +8296,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -8315,14 +8315,14 @@ button:focus-visible {
   margin-top: 14px;
   max-width: 46ch;
   color: var(--body);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 .mat-hero__badge {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   margin-top: 20px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -8350,7 +8350,7 @@ button:focus-visible {
 }
 .mat-hero__philosophy strong {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -8358,7 +8358,7 @@ button:focus-visible {
   margin-bottom: 4px;
 }
 .mat-hero__philosophy p {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body-dim);
 }
@@ -8413,7 +8413,7 @@ button:focus-visible {
   background: linear-gradient(180deg, transparent 0%, rgba(10, 13, 12, 0.78) 58%);
 }
 .mat-detail__cap h3 {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -8421,7 +8421,7 @@ button:focus-visible {
 }
 .mat-detail__cap p {
   margin-top: 4px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--body-dim);
 }
@@ -8441,7 +8441,7 @@ button:focus-visible {
 }
 .mat-quality__copy > p {
   margin-top: 10px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body-dim);
   max-width: 40ch;
@@ -8455,7 +8455,7 @@ button:focus-visible {
 }
 .mat-quality__copy li {
   min-width: 0;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -8502,7 +8502,7 @@ button:focus-visible {
 }
 .mat-combos__intro > p {
   margin-top: 14px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--body-dim);
   max-width: 30ch;
@@ -8530,7 +8530,7 @@ button:focus-visible {
 }
 .mat-combo h3 {
   margin-top: 12px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -8551,7 +8551,7 @@ button:focus-visible {
 }
 .mat-interiors__intro > p {
   margin-top: 14px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--body-dim);
   max-width: 30ch;
@@ -8561,7 +8561,7 @@ button:focus-visible {
   align-items: center;
   gap: 8px;
   margin-top: 22px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -8952,7 +8952,7 @@ button:focus-visible {
   letter-spacing: 0.04em;
 }
 .tech-stat__label {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -9044,7 +9044,7 @@ button:focus-visible {
   background: var(--cyan);
 }
 .tech-tl__node h3 {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink-90);
   margin-bottom: 6px;
@@ -9057,7 +9057,7 @@ button:focus-visible {
   margin-right: 6px;
 }
 .tech-tl__node p {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body-dim);
   max-width: 34ch;
@@ -9124,7 +9124,7 @@ button:focus-visible {
   padding: 7px 13px;
   border: 1px solid var(--line-2);
   border-radius: var(--r-sm);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--ink-soft);
@@ -9149,14 +9149,14 @@ button:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
 }
 .lcalc__label b {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-90);
   font-variant-numeric: tabular-nums;
 }
@@ -9191,7 +9191,7 @@ button:focus-visible {
   cursor: grab;
 }
 .lcalc__note {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: var(--faint);
   max-width: 46ch;
@@ -9249,7 +9249,7 @@ button:focus-visible {
   }
 }
 .lcalc__result-label {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -9268,7 +9268,7 @@ button:focus-visible {
   margin-left: 2px;
 }
 .lcalc__breakdown {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: var(--body-dim);
   font-variant-numeric: tabular-nums;
 }
@@ -9292,7 +9292,7 @@ button:focus-visible {
   box-shadow: 0 0 14px rgba(232, 160, 71, 0.5);
 }
 .lcalc__verdict {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--body);
 }
@@ -9341,7 +9341,7 @@ button:focus-visible {
 .tech-versus__col li {
   padding: 13px 0 13px 26px;
   position: relative;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body-dim);
   border-top: 1px solid var(--line);
@@ -9351,7 +9351,7 @@ button:focus-visible {
   position: absolute;
   left: 0;
   top: 13px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--faint);
 }
 .tech-versus__col--aq li::before {
@@ -9363,7 +9363,7 @@ button:focus-visible {
 }
 .tech-versus__t {
   display: block;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -9566,7 +9566,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -9589,7 +9589,7 @@ button:focus-visible {
 .cat-hero__lead {
   margin-top: 14px;
   max-width: 52ch;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--body);
 }
@@ -9621,14 +9621,14 @@ button:focus-visible {
 }
 .cat-hero__feature b {
   display: block;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-90);
 }
 .cat-hero__feature span:last-child {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--dim);
 }
 .cat-hero__actions {
@@ -9773,13 +9773,13 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 1px;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--dim);
   line-height: 1.35;
   min-width: 0;
 }
 .tier-mini__text b {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--ink-soft);
@@ -9788,7 +9788,7 @@ button:focus-visible {
 .tier-mini__arrow {
   margin-left: auto;
   color: var(--faint);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   transition: color var(--t-base), transform var(--t-base) var(--ease);
 }
 .tier-mini__btn:hover .tier-mini__arrow {
@@ -9852,7 +9852,7 @@ button:focus-visible {
   top: 50%;
   transform: rotate(180deg) translateY(50%);
   writing-mode: vertical-rl;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -9919,7 +9919,7 @@ button:focus-visible {
   flex: none;
   padding: 16px 2px 13px;
   border-bottom: 2px solid transparent;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -9961,13 +9961,13 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: rgba(247, 246, 242, 0.95);
 }
 .real-dd__cur small {
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -10006,7 +10006,7 @@ button:focus-visible {
   width: 100%;
   padding: 12px 14px;
   text-align: left;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--body);
@@ -10066,7 +10066,7 @@ button:focus-visible {
   min-width: 0;
 }
 .real-feat__tag {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -10082,18 +10082,18 @@ button:focus-visible {
 }
 .real-feat__place {
   margin-top: 6px;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--dim);
 }
 .real-feat__desc {
   margin-top: 14px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.7;
   color: var(--body-dim);
 }
 .real-feat__cta {
   margin-top: 18px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -10139,7 +10139,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--dim);
 }
 .real-card__meta b {
@@ -10192,12 +10192,12 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   color: var(--dim);
   line-height: 1.45;
 }
 .real-value b {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -10228,7 +10228,7 @@ button:focus-visible {
   .real-hero__copy { padding-block: 34px 10px; }
   .real-hero__title { max-width: 10ch; font-size: clamp(2rem, 10.5vw, 2.8rem); line-height: 1.02; letter-spacing: 0.025em; }
   .real-hero__rule { width: 48px; margin-block: 16px; }
-  .real-hero__lead { max-width: 31ch; font-size: 0.9375rem; line-height: 1.65; }
+  .real-hero__lead { max-width: 31ch; font-size: 1rem; line-height: 1.65; }
   .real-hero__rock { aspect-ratio: 16 / 7.5; }
   /* filter: dropdown namiesto tabov/pills */
   .real-filter { position: relative; z-index: 40; top: auto; }
@@ -10241,13 +10241,13 @@ button:focus-visible {
   .real-feat__img { order: -1; min-height: clamp(210px, 62vw, 270px); }
   .real-feat__copy { padding: 22px 20px 24px; }
   .real-feat__name { font-size: clamp(1.55rem, 7vw, 2rem); }
-  .real-feat__desc { max-width: 38ch; font-size: 0.875rem; }
+  .real-feat__desc { max-width: 38ch; font-size: 0.9375rem; }
   .real-feat__cta { width: fit-content; max-width: 100%; line-height: 1.55; }
   .real-card { min-height: 0; aspect-ratio: auto; padding-top: min(68vw, 275px); overflow: hidden; background: var(--card); }
   .real-card img { bottom: auto !important; height: min(68vw, 275px) !important; }
   .real-card__shade { display: none; }
   .real-card__meta { position: relative; left: auto; right: auto; bottom: auto; min-height: 70px; padding: 14px 16px 15px; justify-content: center; background: linear-gradient(110deg, rgba(25, 29, 27, 0.98), rgba(17, 20, 18, 0.98)); }
-  .real-card__meta b { font-size: 0.95rem; line-height: 1.3; }
+  .real-card__meta b { font-size: 1rem; line-height: 1.3; }
   .real-values__grid { grid-template-columns: 1fr; gap: 0; }
   .real-value { padding-block: 15px; border-bottom: 1px solid var(--line); }
   .real-value:last-child { border-bottom: 0; }
@@ -10322,7 +10322,7 @@ button:focus-visible {
   border: 0;
   background: none;
   font: inherit;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -10345,7 +10345,7 @@ button:focus-visible {
   color: #032630;
 }
 .fseg__count {
-  font-size: 0.59rem;
+  font-size: 0.75rem;
   font-weight: 600;
   opacity: 0.65;
 }
@@ -10356,15 +10356,15 @@ button:focus-visible {
    prvky lišty vlastné pravidlá s dostatočnou váhou — inak boli pilulky
    na jednej stránke malé a na druhej o polovicu väčšie. */
 .fbar .fseg .fseg__opt {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 .fbar .fseg .fseg__count {
-  font-size: 0.59rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 .fbar .fdd .fdd__btn {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
 }
 
 /* --- dropdown filter --- */
@@ -10392,7 +10392,7 @@ button:focus-visible {
   background: rgba(0, 154, 192, 0.09);
 }
 .fdd__label {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: rgba(230, 233, 229, 0.45);
@@ -10442,7 +10442,7 @@ button:focus-visible {
   border: 0;
   background: none;
   font: inherit;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: rgba(230, 233, 229, 0.8);
   padding: 9px 11px;
   border-radius: var(--r-sm);
@@ -10481,7 +10481,7 @@ button:focus-visible {
 }
 .fopt__count {
   margin-left: auto;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   color: rgba(230, 233, 229, 0.35);
   font-variant-numeric: tabular-nums;
 }
@@ -10489,7 +10489,7 @@ button:focus-visible {
 /* --- počítadlo --- */
 .fbar__count {
   margin-left: auto;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: rgba(230, 233, 229, 0.5);
   white-space: nowrap;
   padding-right: 4px;
@@ -10522,7 +10522,7 @@ button:focus-visible {
   color: var(--cyan, #009ac0);
   border-radius: var(--r-pill);
   font: inherit;
-  font-size: 0.71875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   padding: 6px 12px;
   cursor: pointer;
@@ -10530,7 +10530,7 @@ button:focus-visible {
   animation: fddIn 0.18s var(--ease-swipe);
 }
 .fchip span {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   line-height: 1;
   opacity: 0.7;
 }
@@ -10569,7 +10569,7 @@ button:focus-visible {
   }
   .fbar .fseg .fseg__opt {
     padding: 7px 8px;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
   /* dropdowny stoja v dvoch rovnakých stĺpcoch. Bez toho si každý berie
      šírku podľa dĺžky vybranej hodnoty („Všetky" vs „Odporúčané") a lišta
@@ -10582,10 +10582,10 @@ button:focus-visible {
     width: 100%;
     padding: 7px 10px;
     gap: 6px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
   .fbar .fdd .fdd__label {
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
   .fbar .fdd .fdd__value {
     min-width: 0;
@@ -10600,11 +10600,11 @@ button:focus-visible {
   /* na najužších telefónoch sa hodnota inak skráti na „Odporúč…" */
   @media (max-width: 430px) {
     .fbar .fdd .fdd__btn {
-      font-size: 0.6875rem;
+      font-size: 0.8125rem;
       padding: 7px 8px;
     }
     .fbar .fdd .fdd__label {
-      font-size: 0.5rem;
+      font-size: 0.75rem;
       letter-spacing: 0.04em;
     }
   }
@@ -10799,7 +10799,7 @@ button:focus-visible {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -10822,7 +10822,7 @@ button:focus-visible {
   position: absolute;
   left: 12px;
   bottom: 12px;
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(247, 246, 242, 0.75);
@@ -10845,7 +10845,7 @@ button:focus-visible {
   margin-bottom: 14px;
 }
 .rvid__lead {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--body);
 }
@@ -10879,7 +10879,7 @@ button:focus-visible {
   gap: 12px;
   margin-top: clamp(20px, 2.2vw, 30px);
   padding-bottom: 7px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   letter-spacing: 0.01em;
   color: var(--ink);
   text-decoration: none;
@@ -11011,7 +11011,7 @@ button:focus-visible {
   height: 100%;
 }
 .fakt__label {
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.19em;
   text-transform: uppercase;
@@ -11037,12 +11037,12 @@ button:focus-visible {
 .fakt__hodnota em {
   font-family: var(--ui);
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.04em;
   color: var(--cyan);
 }
 .fakt__pozn {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--body-dim);
 }
@@ -11099,20 +11099,20 @@ button:focus-visible {
   /* hodnota a popis tečú ako jedna veta, bodka medzi nimi nezostane visieť na konci riadku */
   .fakt__riadok {
     display: block;
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--body-dim);
   }
   .fakt__hodnota {
     display: inline;
     font-family: var(--ui);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     line-height: 1.4;
     color: var(--body-dim);
     white-space: normal;
   }
   .fakt__hodnota em {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     color: var(--body-dim);
     letter-spacing: 0;
   }
@@ -11120,7 +11120,7 @@ button:focus-visible {
     content: " · ";
   }
   .fakt__pozn {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -11136,7 +11136,7 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 13px;
+  font-size: 15px;
 }
 
 /* Porovnanie na /technologia po audite: jedna karta s opisom konštrukcie.
@@ -11263,12 +11263,12 @@ button:focus-visible {
 .dopyt-step__t {
   display: block;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--ink-90);
   margin-bottom: 4px;
 }
 .dopyt-step__b {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body);
   max-width: 44ch;
@@ -11277,7 +11277,7 @@ button:focus-visible {
 /* nápoveda pod krokmi */
 .dopyt-head__hint {
   margin-top: 22px;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body);
   max-width: 46ch;
@@ -11318,13 +11318,13 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 .dopyt-fakty b small {
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--cyan);
   margin-left: 2px;
 }
 /* len popisok — počítadlo vnútri <b> je tiež span, toho sa to nesmie dotknúť */
 .dopyt-fakty li > span {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.02em;
   color: var(--faint);
 }
@@ -11343,7 +11343,7 @@ button:focus-visible {
 }
 .dopyt-sec__lead {
   margin-top: 12px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.65;
   color: var(--body);
 }
@@ -11383,7 +11383,7 @@ button:focus-visible {
 .dopyt-real__more,
 .dopyt-alt__link {
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -11463,7 +11463,7 @@ a.dopyt-alt__card:hover {
 }
 .dopyt-alt__tag {
   font-weight: 600;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--faint);
 }
@@ -11473,7 +11473,7 @@ a.dopyt-alt__card:hover {
   color: var(--ink-90);
 }
 .dopyt-alt__b {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--body);
 }
@@ -11505,7 +11505,7 @@ a.dopyt-alt__card:hover {
   gap: 16px;
   padding: 18px 0;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--ink-90);
 }
 .dopyt-faq__item summary::-webkit-details-marker {
@@ -11535,7 +11535,7 @@ a.dopyt-alt__card:hover {
   transform: translate(-50%, -50%) rotate(0deg);
 }
 .dopyt-faq__item p {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--body);
   padding-bottom: 18px;
@@ -11596,7 +11596,7 @@ a.dopyt-alt__card:hover {
   padding: 3px 8px;
   border: 1px solid rgba(0, 154, 192, 0.55);
   border-radius: var(--r-pill);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--cyan);
   vertical-align: middle;
@@ -11683,7 +11683,7 @@ a.dopyt-alt__card:hover {
   margin-bottom: 8px;
 }
 .iggrid__lead {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--body);
 }
@@ -11796,7 +11796,7 @@ a.dopyt-alt__card:hover {
     height: 34px;
     background: var(--cyan);
     color: #0b0f0f;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
   }
@@ -11841,7 +11841,7 @@ a.dopyt-alt__card:hover {
   .hero__eyebrow {
     display: block;
     font-family: var(--ui);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.2em;
     color: var(--cyan);
     margin-bottom: 14px;
@@ -11893,7 +11893,7 @@ a.dopyt-alt__card:hover {
     border-bottom: 1px solid var(--cyan);
     background: none;
     font-family: inherit;
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
@@ -11991,7 +11991,7 @@ a.dopyt-alt__card:hover {
 @media (min-width: 480px) and (max-width: 767px) {
   .hero__btn,
   .hero__ghost {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -12065,7 +12065,7 @@ a.dopyt-alt__card:hover {
     padding: 0 24px;
     margin-top: 30px;
     border-radius: 999px;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     letter-spacing: 0.14em;
   }
   .nav__mobile-cta-ico {
@@ -12093,7 +12093,7 @@ a.dopyt-alt__card:hover {
     align-items: center;
     gap: 5px;
     font-family: var(--ui);
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.02em;
     color: rgba(240, 244, 244, 0.72);
@@ -12226,7 +12226,7 @@ a.dopyt-alt__card:hover {
     letter-spacing: 0;
   }
   .tech-stat__label {
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
@@ -12842,7 +12842,7 @@ a.dopyt-alt__card:hover {
   background: none;
   color: var(--ink);
   font-family: var(--ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -12900,7 +12900,7 @@ a.dopyt-alt__card:hover {
 }
 .sety-chystame__stitok {
   font-family: var(--ui);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -12941,7 +12941,7 @@ a.dopyt-alt__card:hover {
   display: block;
   font-family: var(--ui);
   font-weight: 600;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -12987,7 +12987,7 @@ a.dopyt-alt__card:hover {
   padding: 0 10px;
   margin-bottom: 16px;
   font-family: var(--ui);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -12997,7 +12997,7 @@ a.dopyt-alt__card:hover {
 .set__eyebrow {
   display: block;
   font-family: var(--ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -13038,7 +13038,7 @@ a.dopyt-alt__card:hover {
 .set__label {
   display: block;
   font-family: var(--ui);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--faint);
@@ -13064,7 +13064,7 @@ a.dopyt-alt__card:hover {
 }
 .set__prevedenia-text {
   margin: -4px 0 14px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--body);
   max-width: 52ch;
@@ -13082,7 +13082,7 @@ a.dopyt-alt__card:hover {
   flex: 0 0 auto;
   align-items: center;
   gap: 10px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   white-space: nowrap;
   color: var(--ink);
 }
@@ -13097,7 +13097,7 @@ a.dopyt-alt__card:hover {
 }
 .set__prevedenia small {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--ink-soft);
 }
 .set__prekoho ul {
@@ -13107,7 +13107,7 @@ a.dopyt-alt__card:hover {
 .set__prekoho li {
   position: relative;
   padding-left: 18px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--body);
 }
@@ -13139,7 +13139,7 @@ a.dopyt-alt__card:hover {
 }
 .set__cena small {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--ink-soft);
   margin-top: 4px;
   max-width: 34ch;
@@ -13153,7 +13153,7 @@ a.dopyt-alt__card:hover {
   margin: clamp(28px, 4vw, 48px) 0 clamp(24px, 4vw, 56px);
   padding-top: 22px;
   border-top: 1px solid var(--line-2);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-soft);
 }
 .sety__dalsie a {
@@ -13246,7 +13246,7 @@ a.dopyt-alt__card:hover {
   align-items: center;
   gap: 8px;
   font-family: var(--ui);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -13261,7 +13261,7 @@ a.dopyt-alt__card:hover {
 }
 .ck__text p {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: #eaf8fc;
   max-width: 70ch;
@@ -13293,7 +13293,7 @@ a.dopyt-alt__card:hover {
   background: none;
   color: #fff;
   font-family: var(--ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -13320,7 +13320,7 @@ a.dopyt-alt__card:hover {
   background: none;
   padding: 0 6px;
   font-family: var(--ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -13355,7 +13355,7 @@ a.dopyt-alt__card:hover {
   padding: 10px 12px;
   border: 1px solid transparent;
   border-radius: var(--r-sm);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.55;
   color: #eaf8fc;
   cursor: pointer;
@@ -13371,7 +13371,7 @@ a.dopyt-alt__card:hover {
 .ck__volba b {
   display: block;
   font-family: var(--ui);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -13450,7 +13450,7 @@ a.dopyt-alt__card:hover {
     display: none;
   }
   .ck__text p {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
   .ck__akcie {
@@ -13461,7 +13461,7 @@ a.dopyt-alt__card:hover {
     flex: 1 1 auto;
     height: 40px;
     padding: 0 12px;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
   }
   .ck__btn--hlavny {
@@ -13472,7 +13472,7 @@ a.dopyt-alt__card:hover {
     flex: 1 1 100%;
     text-align: center;
     padding: 4px 0 0;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
   .ck__volby {
     padding-top: 10px;
@@ -13480,7 +13480,7 @@ a.dopyt-alt__card:hover {
   }
   .ck__volba {
     padding: 7px 10px;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     line-height: 1.45;
   }
   .ck__prepinac {
@@ -13560,13 +13560,13 @@ a.dopyt-alt__card:hover {
   border-radius: var(--r-sm);
   color: var(--ink);
   font-family: var(--ui);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 .pecat-panel b {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -13574,12 +13574,12 @@ a.dopyt-alt__card:hover {
 .pecat-panel p {
   margin: 6px 0 12px;
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 13px;
 }
 .pecat-panel label {
   display: block;
   margin-bottom: 10px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink-soft);
 }
 .pecat-panel label i {
@@ -13599,7 +13599,7 @@ a.dopyt-alt__card:hover {
   padding: 10px 12px;
   background: rgba(255, 255, 255, 0.05);
   border-radius: var(--r-xs);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   white-space: pre;
   overflow-x: auto;
@@ -13617,7 +13617,7 @@ a.dopyt-alt__card:hover {
   color: #032630;
   font: inherit;
   font-weight: 600;
-  font-size: 11px;
+  font-size: 13px;
   cursor: pointer;
 }
 .pecat-panel .pecat-panel__tichy {
@@ -13785,7 +13785,7 @@ body::after {
   background: none;
   color: var(--ink-soft);
   font-family: var(--ui);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -13882,7 +13882,7 @@ body::after {
 }
 .kzamok__text {
   max-width: 460px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.55;
   color: var(--ink-soft);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
@@ -13896,7 +13896,7 @@ body::after {
   margin-top: 10px;
 }
 .kzamok__alt {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--cyan);
@@ -13943,7 +13943,7 @@ a.mat-interiors__item {
     padding: 8px 12px;
   }
   .mat-hero__philosophy p {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 }
 
@@ -14114,7 +14114,7 @@ a.mat-interiors__item {
   padding: 6px 16px 16px;
 }
 .lb__pocet {
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.7);
   font-variant-numeric: tabular-nums;
@@ -14167,5 +14167,22 @@ a.mat-interiors__item {
   .lb__nahlad {
     flex-basis: 60px;
     height: 46px;
+  }
+}
+
+/* Po zväčšení písma (1. 12. 2026): na úzkych šírkach menšie rozostupy
+   písmen, aby sa dlhšie slová zmestili do svojho stĺpca. */
+@media (max-width: 900px) {
+  .fbar .fseg .fseg__opt {
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+}
+@media (max-width: 560px) {
+  .sstat {
+    padding: 0 10px;
+  }
+  .sstat__label {
+    letter-spacing: 0.06em;
   }
 }
