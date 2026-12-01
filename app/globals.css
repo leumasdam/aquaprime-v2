@@ -4842,6 +4842,8 @@ button:focus-visible {
   align-items: start;
 }
 .parametre__text p {
+  /* jednoduché zalomenie riadku z administrácie (odrážky ✅) ostane viditeľné */
+  white-space: pre-line;
   max-width: 62ch;
   margin-bottom: 14px;
   font-size: 0.95rem;
@@ -5064,6 +5066,7 @@ button:focus-visible {
   transform: rotate(0deg);
 }
 .otazka p {
+  white-space: pre-line;
   max-width: 68ch;
   margin: 0 0 18px;
   font-size: 0.875rem;
