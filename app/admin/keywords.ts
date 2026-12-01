@@ -26,7 +26,7 @@ export const PLAN_FRAZ: PlanFraza[] = [
   { fraza: "akvarijný nábytok", zamer: "produkt", priorita: 2, ciel: "/skrinky", pozn: "širší pojem, menšia konkurencia v SK" },
   { fraza: "morské akvárium na mieru", zamer: "produkt", priorita: 2, ciel: "/akvaria", pozn: "vyššie rozpočty, menej dopytov" },
   { fraza: "akvárium s LED podsvietením", zamer: "produkt", priorita: 3, ciel: "/skrinky", pozn: "LED kolekcia" },
-  { fraza: "nosnosť skrinky pod akvárium", zamer: "informačný", priorita: 2, ciel: "blog / technológia", pozn: "obsahová téma — oceľový rám 770 kg je unikátny argument" },
+  { fraza: "nosnosť skrinky pod akvárium", zamer: "informačný", priorita: 2, ciel: "blog / technológia", pozn: "obsahová téma — číslo uvádzať len overené od výrobcu" },
   { fraza: "aké sklo na akvárium hrúbka", zamer: "informačný", priorita: 3, ciel: "blog", pozn: "tabuľka hrúbok skla z cenníka = hotový obsah" },
   { fraza: "koľko váži akvárium s vodou", zamer: "informačný", priorita: 3, ciel: "blog / konfigurátor", pozn: "kalkulačka zaťaženia už na webe existuje" },
   { fraza: "aquaprime", zamer: "brand", priorita: 3, ciel: "/", pozn: "brand — porastie sám s marketingom" },

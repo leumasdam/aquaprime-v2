@@ -1,6 +1,7 @@
 "use client";
 
 import type { Product } from "../../products";
+import SeoPomocnik from "./SeoPomocnik";
 
 /**
  * Vlastný obsah detailu skrinky, ktorý dopisuje majiteľ (od 1. 12. 2026):
@@ -143,6 +144,8 @@ export default function RozsirenyObsah({
             onChange={(e) => zmen({ seoPopis: e.target.value })}
           />
         </label>
+
+        <SeoPomocnik draft={draft} />
 
         <ZoznamBlokov
           nazov="Ďalšie parametre"
