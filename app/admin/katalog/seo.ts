@@ -1,4 +1,4 @@
-import type { Product } from "../../products";
+import { automatickyTitulok, type Product } from "../../products";
 
 /**
  * Pomôcky pre SEO časť formulára skrinky (1. 12. 2026): porovnanie fráz
@@ -32,7 +32,7 @@ export function textSkrinky(p: Product): string {
 }
 
 /** titulok, aký web naozaj použije (vlastný alebo automatický) */
-export const titulokStranky = (p: Product) => p.seoTitulok?.trim() || `Skrinka ${p.name} cm | AQUAPRIME`;
+export const titulokStranky = (p: Product) => p.seoTitulok?.trim() || automatickyTitulok(p.name);
 /** popis, aký web naozaj použije */
 export const popisStranky = (p: Product) => p.seoPopis?.trim() || p.desc.slice(0, 300);
 

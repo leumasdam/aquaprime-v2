@@ -5874,6 +5874,21 @@ export type LedFarba = "zlta" | "modra";
  * v cenníku cenu. Bez ceny sa LED objednať nedá (detail ani košík ju
  * neponúknu a platba ju odmietne), dá sa len vypýtať cez dopyt.
  */
+/**
+ * Automatický titulok stránky skrinky, keď majiteľ nenapíše vlastný SEO titulok.
+ * Názov môže byť krátky („80x35x80") aj celý („Skrinka pod akvárium AQUAPRIME
+ * ŠTANDARD 80 × 35 × 80"), preto sa „Skrinka", „cm" a značka pridajú len vtedy,
+ * keď v názve ešte nie sú.
+ */
+export function automatickyTitulok(name: string): string {
+  let t = name.trim().replace(/\s+/g, " ");
+  const n = t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (!/^(skrinka|stolik|podstavec|akvarijna skrinka)\b/.test(n)) t = `Skrinka ${t}`;
+  if (!/\bcm\b/.test(n)) t = `${t} cm`;
+  if (!n.includes("aquaprime")) t = `${t} | AQUAPRIME`;
+  return t;
+}
+
 export function cenaLedEur(p: Product): number | null {
   if (!p.priceLed || cenaEur(p) === null) return null;
   const n = parseFloat(p.priceLed.replace(/[^\d,.]/g, "").replace(",", "."));

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Product } from "../../products";
+import { automatickyTitulok, type Product } from "../../products";
 import SeoPomocnik from "./SeoPomocnik";
 
 /**
@@ -128,7 +128,7 @@ export default function RozsirenyObsah({
           <input
             className="kt-vstup"
             value={seoTitulok}
-            placeholder={`Skrinka ${draft.name} cm | AQUAPRIME`}
+            placeholder={`Prázdne = použije sa: ${automatickyTitulok(draft.name)}`}
             onChange={(e) => zmen({ seoTitulok: e.target.value })}
           />
         </label>
