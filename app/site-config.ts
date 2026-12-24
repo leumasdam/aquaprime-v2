@@ -9,7 +9,7 @@
  * Prepnúť na false, keď budú hotové: reálne realizácie, potvrdené ceny
  * a funkčné odosielanie formulárov.
  */
-export const SKRYTY_PRED_VYHLADAVACMI = true;
+export const SKRYTY_PRED_VYHLADAVACMI = false; // spustené 24. 12. 2026
 
 /**
  * Profil na Instagrame — odkaz z pásu s dlaždicami na domovskej stránke.
