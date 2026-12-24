@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PravnaStranka, Doplnit } from "../../pravne";
+import { PravnaStranka } from "../../pravne";
 
 export const metadata: Metadata = {
   title: "Terms and conditions | AQUAPRIME",
@@ -37,7 +37,7 @@ export default function TermsAndConditions() {
       <p>
         The operator of the online shop and the seller is{" "}
         Patrik Randa, a sole trader with the place of business at Hliník nad Váhom 243, 014 01 Bytča, Slovakia, company
-        ID (IČO) 52 060 624, tax ID <Doplnit en co="tax ID (DIČ)" />, not a VAT payer,
+        ID (IČO) 52 060 624, not a VAT payer,
         registered in the Trade Register kept by the District Office Žilina under
         No. 580-64151 (the
         &bdquo;seller&ldquo;).

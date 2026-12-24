@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PravnaStranka, Doplnit } from "../pravne";
+import { PravnaStranka } from "../pravne";
 
 export const metadata: Metadata = {
   title: "Obchodné podmienky | AQUAPRIME",
@@ -31,8 +31,8 @@ export default function ObchodnePodmienky() {
       <h2>2. Predávajúci</h2>
       <p>
         Prevádzkovateľom internetového obchodu a predávajúcim je{" "}
-        Patrik Randa, s miestom podnikania Hliník nad Váhom 243, 014 01 Bytča, IČO 52 060 624, DIČ 
-        <Doplnit co="DIČ" />, predávajúci nie je platiteľom DPH, zapísaný v živnostenskom
+        Patrik Randa, s miestom podnikania Hliník nad Váhom 243, 014 01 Bytča, IČO 52 060 624,
+        predávajúci nie je platiteľom DPH, zapísaný v živnostenskom
         registri Okresného úradu Žilina, číslo živnostenského registra 580-64151
         (ďalej len „predávajúci“).
       </p>
