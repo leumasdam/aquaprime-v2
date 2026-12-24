@@ -11,6 +11,7 @@ import Swatch from "./Swatch";
 import { VT } from "./vt";
 import { dekorNazov, radText, type Jazyk } from "./jazyk";
 import { SLOVNIKY } from "./preklady";
+import { UDALOST_NOZICKY } from "./nozicky";
 
 type Svetlo = "bez" | "zlta" | "modra";
 
@@ -64,6 +65,15 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
     window.addEventListener("aq:led", on);
     return () => window.removeEventListener("aq:led", on);
   }, [ledVPaneli]);
+
+  /* Nožičky sa vyberajú v nákupnom paneli. Fotky skriniek sú bez nich,
+     tak sa pri zapnutí na fotke ukáže aspoň samotná nožička. */
+  const [nozicky, setNozicky] = useState(false);
+  useEffect(() => {
+    const on = (e: Event) => setNozicky(Boolean((e as CustomEvent).detail));
+    window.addEventListener(UDALOST_NOZICKY, on);
+    return () => window.removeEventListener(UDALOST_NOZICKY, on);
+  }, []);
 
   /* dostupné farby podsvietenia pre tento dekor */
   const svetla = SVETLA.filter((s) => s.id === "bez" || decor.led?.[s.id as "zlta" | "modra"]?.length);
@@ -119,6 +129,12 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M11 8v6M8 11h6" /></svg>
             </span>
           </button>
+        )}
+        {nozicky && !chyba && (
+          <span className="pgal__nozicky">
+            <Image src="/nozicky/nozicka.webp" alt="" width={480} height={480} sizes="72px" />
+            <span>{tp.nozickyStitok}</span>
+          </span>
         )}
         <span className={`product__badge product__badge--${p.tier}`}>
           {radText(p.tierLabel, jazyk)}

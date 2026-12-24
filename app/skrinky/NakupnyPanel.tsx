@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import DoKosika from "../DoKosika";
@@ -143,6 +144,25 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
             </button>
           ))}
         </div>
+        {/* Po zapnutí hneď ukázať, čo presne zákazník dostane (fotky od klienta, 24. 12. 2026) */}
+        {nozicky && (
+          <div className="nakup__nozicky">
+            <figure>
+              <Image src="/nozicky/nozicka.webp" alt={tp.nozickyNazov} width={480} height={480} sizes="96px" />
+              <figcaption>
+                <b>{tp.nozickyNazov}</b>
+                {tp.nozickyParametre}
+              </figcaption>
+            </figure>
+            <figure>
+              <Image src="/nozicky/koncovka.webp" alt={tp.koncovkaNazov} width={480} height={480} sizes="96px" />
+              <figcaption>
+                <b>{tp.koncovkaNazov}</b>
+                {tp.koncovkaParametre}
+              </figcaption>
+            </figure>
+          </div>
+        )}
         {nozicky && (
           <p className="pdetail__nozicky-pozn">
             {NOZICKY_PRIPLATOK === null

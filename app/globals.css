@@ -4534,7 +4534,8 @@ button:focus-visible {
 }
 @media (max-width: 820px) {
   .pdetail__grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): široký prvok (rad tlačidiel) nesmie stĺpec roztiahnuť cez okraj displeja */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -4581,6 +4582,8 @@ button:focus-visible {
   color: var(--body);
 }
 .pdetail__info-riadky b {
+  display: block;
+  margin-bottom: 1px;
   color: var(--ink-90);
   font-weight: 600;
 }
@@ -14184,5 +14187,105 @@ a.mat-interiors__item {
   }
   .sstat__label {
     letter-spacing: 0.06em;
+  }
+}
+
+/* ---------- Nožičky na detaile skrinky (24. 12. 2026) ----------
+   Po zapnutí nožičiek panel ukáže, čo zákazník dostane, a na fotke
+   skrinky vyskočí malá karta s nožičkou. Fotky skriniek sú bez nožičiek. */
+.nakup__nozicky {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  animation: nozickyIn 0.3s var(--ease);
+}
+.nakup__nozicky figure {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.nakup__nozicky img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-xs);
+  background: #fff;
+  object-fit: contain;
+}
+.nakup__nozicky figcaption {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nakup__nozicky figcaption b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--ink-90);
+}
+@media (max-width: 560px) {
+  .nakup__nozicky {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pgal__nozicky {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: var(--r-sm);
+  background: #fff;
+  border: 1px solid rgba(12, 15, 13, 0.12);
+  box-shadow: 0 8px 24px rgba(12, 15, 13, 0.18);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #141816;
+  pointer-events: none;
+  animation: nozickyPop 0.35s var(--ease);
+}
+.pgal__main .pgal__nozicky img {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  object-fit: contain;
+  animation: none;
+}
+@keyframes nozickyIn {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes nozickyPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nakup__nozicky, .pgal__nozicky { animation: none; }
+}
+/* prepínače v nákupnom paneli: rovnaká hrúbka písma zvoleného aj nezvoleného */
+.nakup .pgal__ledbtn {
+  font-weight: 500;
+}
+@media (max-width: 560px) {
+  .pgal__nozicky {
+    left: 8px;
+    bottom: 8px;
+    gap: 6px;
+    padding: 4px 10px 4px 4px;
+    font-size: 0.75rem;
+  }
+  .pgal__main .pgal__nozicky img {
+    width: 36px;
+    height: 36px;
+  }
+  /* na úzkej fotke sa obe nezmestia, štítok o fotke sa vráti po vypnutí nožičiek */
+  .pgal__nozicky ~ .pgal__illu {
+    display: none;
   }
 }
