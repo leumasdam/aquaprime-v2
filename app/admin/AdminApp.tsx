@@ -950,7 +950,7 @@ export default function AdminApp() {
                 <ol className="ad-steps">
                   <li>Doplniť DIČ do bodu 2 obchodných podmienok (SK aj EN).</li>
                   <li>Hotové: FIRMA_IBAN (QR platby) aj Stripe kľúče (platba kartou) sú nastavené.</li>
-                  <li>Určiť príplatok za nožičky (zatiaľ „na dopyt") a skontrolovať ceny v katalógu.</li>
+                  <li>Hotové: príplatok za nožičky je 69,20 € (4 kompletné nohy: nožička 9,90 € a koncovka 30 × 30 za 7,40 €). Skontrolovať ceny v katalógu.</li>
                   <li>Vo Verceli zmazať premennú SITE_PASSWORD → zámok zmizne.</li>
                   <li>V kóde prepnúť SKRYTY_PRED_VYHLADAVACMI na false → zapne sa indexovanie a sitemap.</li>
                   <li>Overiť doménu v Search Console a odoslať sitemap.</li>

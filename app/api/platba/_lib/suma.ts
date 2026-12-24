@@ -1,6 +1,6 @@
 import { cenaLedEur, najdiProdukt, type Product } from "../../../products";
 import type { Aquarium } from "../../../aquariums";
-import { NOZICKY_PRIPLATOK } from "../../../nozicky";
+import { nozickyZostava } from "../../../nozicky";
 
 /**
  * Prepočet objednávky z katalógu na serveri.
@@ -20,7 +20,7 @@ export type PolozkaVstup = {
   slug?: unknown;
   druh?: unknown;
   ks?: unknown;
-  /** skrinka s nožičkami — pripočíta sa NOZICKY_PRIPLATOK, kým je známy */
+  /** skrinka s nožičkami — pripočíta sa príplatok z nozickyZostava() */
   nozicky?: unknown;
   /** skrinka s LED podsvietením („zlta" / „modra") — platí sa cena LED verzie */
   led?: unknown;
@@ -86,9 +86,8 @@ export function prepocitaj(
         if (sLed === null) return { ok: false, dovod: `led_nedostupne:${slug}` };
         cena = sLed;
       }
-      // príplatok za nožičky, kým ho klient neurčí (null), sa nepočíta —
-      // dorieši sa v potvrdení objednávky, presne ako to vidí zákazník v košíku
-      if (cena !== null && p.nozicky === true) cena += NOZICKY_PRIPLATOK ?? 0;
+      // príplatok za nožičky — tá istá suma, akú zákazník vidí na detaile a v košíku
+      if (s && cena !== null && p.nozicky === true) cena += nozickyZostava(s).spolu;
     } else if (p.druh === "akvarium") {
       cena = akvaria.find((a) => a.slug === slug)?.priceValue ?? null;
     }

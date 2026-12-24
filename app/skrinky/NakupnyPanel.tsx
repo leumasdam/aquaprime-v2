@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import DoKosika from "../DoKosika";
 import { cenaEur, cenaLedEur, type LedFarba, type Product } from "../products";
 import { odkaz, type Jazyk } from "../jazyk";
-import { NOZICKY_PRIPLATOK, UDALOST_NOZICKY } from "../nozicky";
+import { nozickyZostava, UDALOST_NOZICKY } from "../nozicky";
 import { SLOVNIKY } from "../preklady";
 
 /** udalosť, ktorou panel oznamuje galérii zvolené podsvietenie (fotky s LED) */
@@ -16,8 +16,14 @@ type Svetlo = "bez" | LedFarba;
 
 const BODKA: Record<LedFarba, string> = { zlta: "#ffd9a0", modra: "#5fb8ff" };
 
-const eurText = (n: number, jazyk: Jazyk) =>
-  `${n.toLocaleString(jazyk === "en" ? "en-GB" : "sk-SK")} €`;
+/** celé eurá bez desatinných miest, inak vždy dve (69,20 €, nie 69,2 €) */
+const eurText = (n: number, jazyk: Jazyk) => {
+  const cele = Number.isInteger(n);
+  return `${n.toLocaleString(jazyk === "en" ? "en-GB" : "sk-SK", {
+    minimumFractionDigits: cele ? 0 : 2,
+    maximumFractionDigits: cele ? 0 : 2,
+  })} €`;
+};
 
 /**
  * Nákupná časť detailu skrinky: cena, podsvietenie, nožičky, košík a dopyt.
@@ -67,17 +73,19 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
   };
 
   const led = sLed !== null && svetlo !== "bez" ? svetlo : null;
-  const cena =
-    (led ? (sLed as number) : (zaklad ?? 0)) + (nozicky ? (NOZICKY_PRIPLATOK ?? 0) : 0);
+  const nohy = nozickyZostava(p);
+  const sNohami = (suma: number) =>
+    nozicky ? Math.round((suma + nohy.spolu) * 100) / 100 : suma;
+  const cena = sNohami(led ? (sLed as number) : (zaklad ?? 0));
   const priplatokLed = sLed !== null && zaklad !== null ? sLed - zaklad : null;
+
+  const koncovkaNazov = tp.koncovkaNazov.replaceAll("{profil}", String(nohy.profil));
 
   const variant = [
     p.dim,
     dekor.name,
     led ? td.ledVariant.replace("{farba}", td.farba[led]) : "",
-    nozicky
-      ? `${tp.nozickyVariant}${NOZICKY_PRIPLATOK === null ? ` (${tp.nozickyVariantNaDopyt})` : ""}`
-      : "",
+    nozicky ? tp.nozickyVariant : "",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -92,7 +100,7 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
         {maCenu ? `${tp.cena} ${eurText(cena, jazyk)}` : tp.naDopyt}
         {maCenu && sLed !== null && !led && (
           <span className="pdetail__price-led">
-            {td.sLed} {eurText(sLed + (nozicky ? (NOZICKY_PRIPLATOK ?? 0) : 0), jazyk)}
+            {td.sLed} {eurText(sNohami(sLed), jazyk)}
           </span>
         )}
         {!maCenu && <span className="pdetail__price-led">{tp.naDopytPozn}</span>}
@@ -152,24 +160,29 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
               <figcaption>
                 <b>{tp.nozickyNazov}</b>
                 {tp.nozickyParametre}
+                <span className="nakup__nozicky-cena">
+                  {tp.nozickyKus.replace("{cena}", eurText(nohy.nozicka, jazyk))}
+                </span>
               </figcaption>
             </figure>
             <figure>
-              <Image src="/nozicky/koncovka.webp" alt={tp.koncovkaNazov} width={480} height={480} sizes="96px" />
+              <Image src="/nozicky/koncovka.webp" alt={koncovkaNazov} width={480} height={480} sizes="96px" />
               <figcaption>
-                <b>{tp.koncovkaNazov}</b>
-                {tp.koncovkaParametre}
+                <b>{koncovkaNazov}</b>
+                {tp.koncovkaParametre.replace("{nosnost}", String(nohy.nosnostKoncovky))}
+                <span className="nakup__nozicky-cena">
+                  {tp.nozickyKus.replace("{cena}", eurText(nohy.koncovka, jazyk))}
+                </span>
               </figcaption>
             </figure>
           </div>
         )}
         {nozicky && (
           <p className="pdetail__nozicky-pozn">
-            {NOZICKY_PRIPLATOK === null
-              ? maCenu
-                ? tp.nozickyNaDopyt
-                : tp.nozickyVPonuke
-              : `${tp.nozickyPriplatok}: +${eurText(NOZICKY_PRIPLATOK, jazyk)}`}
+            {tp.nozickySuhrn
+              .replace("{noha}", eurText(nohy.noha, jazyk))
+              .replace("{pocet}", String(nohy.pocet))
+              .replace("{spolu}", eurText(nohy.spolu, jazyk))}
           </p>
         )}
       </div>

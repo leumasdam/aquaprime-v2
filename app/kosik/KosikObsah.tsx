@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { eur, useKosik, type PolozkaKosika } from "../kosik-store";
 import { AQUARIUMS } from "../aquariums";
 import { cenaEur, cenaLedEur, nafoteneDekory, type LedFarba } from "../products";
-import { NOZICKY_PRIPLATOK } from "../nozicky";
+import { nozickyZostava } from "../nozicky";
 import { useKatalog } from "../katalog/KatalogProvider";
 import { suggestTank } from "../configurator-logic";
 import { odkaz, type Jazyk } from "../jazyk";
@@ -125,7 +125,14 @@ type Navrh =
       povodna: PolozkaKosika;
       dekorId: string;
     }
-  | { kluc: string; druh: "nozicky"; nazov: string; pozn: string; povodna: PolozkaKosika };
+  | {
+      kluc: string;
+      druh: "nozicky";
+      nazov: string;
+      pozn: string;
+      priplatok: number;
+      povodna: PolozkaKosika;
+    };
 
 export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
   const katalog = useKatalog();
@@ -250,7 +257,10 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
             kluc: `nozicky-${p.id}`,
             druh: "nozicky",
             nazov: t.navrhNozicky,
-            pozn: t.navrhNozickyPozn.replace("{skrinka}", prod.name),
+            pozn: t.navrhNozickyPozn
+              .replace("{skrinka}", prod.name)
+              .replace("{pocet}", String(nozickyZostava(prod).pocet)),
+            priplatok: nozickyZostava(prod).spolu,
             povodna: p,
           });
         }
@@ -310,12 +320,13 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
     });
   };
   /** skrinka v košíku → tá istá skrinka s nastaviteľnými nožičkami */
-  const sNozickami = (p: PolozkaKosika) => {
+  const sNozickami = (n: Extract<Navrh, { druh: "nozicky" }>) => {
+    const p = n.povodna;
     nahrad(p.id, {
       ...p,
       id: `${p.id}-nozicky`,
-      variant: `${p.variant} · ${tp.nozickyVariant}${NOZICKY_PRIPLATOK === null ? ` (${tp.nozickyVariantNaDopyt})` : ""}`,
-      cena: p.cena + (NOZICKY_PRIPLATOK ?? 0),
+      variant: `${p.variant} · ${tp.nozickyVariant}`,
+      cena: Math.round((p.cena + n.priplatok) * 100) / 100,
       nozicky: true,
     });
   };
@@ -643,9 +654,12 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
                       </>
                     )}
                     {n.druh === "nozicky" && (
-                      <button type="button" onClick={() => sNozickami(n.povodna)} className="kos__pridaj">
-                        {t.pridat}
-                      </button>
+                      <>
+                        <b>+{eur(n.priplatok)}</b>
+                        <button type="button" onClick={() => sNozickami(n)} className="kos__pridaj">
+                          {t.pridat}
+                        </button>
+                      </>
                     )}
                   </div>
                 </article>

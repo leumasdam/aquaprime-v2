@@ -14289,3 +14289,11 @@ a.mat-interiors__item {
     display: none;
   }
 }
+
+/* cena za kus pri nožičke a koncovke (24. 12. 2026) */
+.nakup__nozicky-cena {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--ink-90);
+}
