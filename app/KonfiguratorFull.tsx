@@ -68,7 +68,7 @@ function Jadro({ jazyk, katalog }: { jazyk: Jazyk; katalog: Product[] }) {
   }, []);
   const [feet, setFeet] = useState<(typeof FEET)[number]>(FEET[0]);
   const [led, setLed] = useState(false);
-  const [ledFarba, setLedFarba] = useState<"zlta" | "modra">("zlta");
+  const [ledFarba, setLedFarba] = useState<"zlta" | "studena">("zlta");
   const [withTank, setWithTank] = useState(false);
   const [tankSlug, setTankSlug] = useState<string | null>(null);
   const [requestedView, setView] = useState<"foto" | "skica" | "3d">("foto");
@@ -136,10 +136,10 @@ function Jadro({ jazyk, katalog }: { jazyk: Jazyk; katalog: Product[] }) {
   /* Keď je LED zapnuté, náhľad má ukázať podsvietenú skrinku — presne tie isté
      vizualizácie, aké sú na karte v katalógu aj na detaile produktu. Nie každý
      dekor ich má nafotené; vtedy zostáva bežná fotka a text to povie. */
-  const ledFotky = ledOn ? (decor.led?.[ledFarba] ?? decor.led?.zlta ?? decor.led?.modra ?? []) : [];
+  const ledFotky = ledOn ? (decor.led?.[ledFarba] ?? decor.led?.zlta ?? decor.led?.studena ?? []) : [];
   const ledFarby = ([
     { id: "zlta", label: t.teplaBiela, bodka: "#ffd9a0" },
-    { id: "modra", label: t.modra, bodka: "#5fb8ff" },
+    { id: "studena", label: t.studena, bodka: "#c4dcff" },
   ] as const).filter((f) => decor.led?.[f.id]?.length);
   const ledNahlad = ledFotky.length > 0;
   /* illuIdx označuje konkrétne prevzaté zábery — keď prvý z nich nie je

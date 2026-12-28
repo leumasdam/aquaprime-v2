@@ -6,7 +6,15 @@ import { useEffect, useState } from "react";
 import DoKosika from "../DoKosika";
 import { cenaEur, cenaLedEur, type LedFarba, type Product } from "../products";
 import { odkaz, type Jazyk } from "../jazyk";
-import { nozickyZostava, UDALOST_NOZICKY } from "../nozicky";
+import {
+  NOZICKA_PREDVOLENA,
+  NOZICKY,
+  nozickyVPonuke,
+  nozickyZostava,
+  rozmerNozicky,
+  UDALOST_NOZICKY,
+  type TypNozicky,
+} from "../nozicky";
 import { SLOVNIKY } from "../preklady";
 
 /** udalosť, ktorou panel oznamuje galérii zvolené podsvietenie (fotky s LED) */
@@ -14,7 +22,8 @@ export const UDALOST_LED = "aq:led";
 
 type Svetlo = "bez" | LedFarba;
 
-const BODKA: Record<LedFarba, string> = { zlta: "#ffd9a0", modra: "#5fb8ff" };
+/** LED je od 28. 12. 2026 len teplá a studená biela, modrá z ponuky vypadla */
+const BODKA: Record<LedFarba, string> = { zlta: "#ffd9a0", studena: "#c4dcff" };
 
 /** celé eurá bez desatinných miest, inak vždy dve (69,20 €, nie 69,2 €) */
 const eurText = (n: number, jazyk: Jazyk) => {
@@ -42,6 +51,7 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
 
   const [svetlo, setSvetlo] = useState<Svetlo>("bez");
   const [nozicky, setNozicky] = useState(false);
+  const [typ, setTyp] = useState<TypNozicky>(NOZICKA_PREDVOLENA);
   const [dekor, setDekor] = useState({
     id: p.decors[0].id,
     name: p.decors[0].name,
@@ -60,32 +70,41 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
   useEffect(() => {
     if (sLed === null) return;
     const led = new URLSearchParams(window.location.search).get("led");
-    if (led === "zlta" || led === "modra") setSvetlo(led);
+    if (led === "zlta" || led === "studena") setSvetlo(led);
   }, [sLed]);
 
   const zvolSvetlo = (s: Svetlo) => {
     setSvetlo(s);
     window.dispatchEvent(new CustomEvent(UDALOST_LED, { detail: s }));
   };
-  const zvolNozicky = (zap: boolean) => {
+  /* galéria dostane typ nožičky (alebo false) a ukáže jej fotku na skrinke */
+  const zvolNozicky = (zap: boolean, t: TypNozicky = typ) => {
     setNozicky(zap);
-    window.dispatchEvent(new CustomEvent(UDALOST_NOZICKY, { detail: zap }));
+    setTyp(t);
+    window.dispatchEvent(new CustomEvent(UDALOST_NOZICKY, { detail: zap ? t : false }));
   };
 
   const led = sLed !== null && svetlo !== "bez" ? svetlo : null;
-  const nohy = nozickyZostava(p);
+  /* nožičky, ktoré majú cenu; keď sú dve, zákazník si medzi nimi vyberá */
+  const ponuka = nozickyVPonuke();
+  const naVyber = ponuka.length > 1;
+  const nohy = nozickyZostava(p, typ);
   const sNohami = (suma: number) =>
     nozicky ? Math.round((suma + nohy.spolu) * 100) / 100 : suma;
   const cena = sNohami(led ? (sLed as number) : (zaklad ?? 0));
   const priplatokLed = sLed !== null && zaklad !== null ? sLed - zaklad : null;
 
   const koncovkaNazov = tp.koncovkaNazov.replaceAll("{profil}", String(nohy.profil));
+  const kus = (suma: number) => tp.nozickyKus.replace("{cena}", eurText(suma, jazyk));
+  const nozickaNazov = (t: TypNozicky) => tp.nozickyNazov.replace("{rozmer}", rozmerNozicky(t));
+  const nozickaParametre = (t: TypNozicky) =>
+    tp.nozickyParametre.replace("{nosnost}", String(NOZICKY[t].nosnost));
 
   const variant = [
     p.dim,
     dekor.name,
     led ? td.ledVariant.replace("{farba}", td.farba[led]) : "",
-    nozicky ? tp.nozickyVariant : "",
+    nozicky ? `${tp.nozickyVariant} ${rozmerNozicky(nohy.typ)}` : "",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -111,7 +130,7 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
         <div className="pgal__led nakup__volba" role="radiogroup" aria-label={td.podsvietenieVolba}>
           <span className="pgal__led-label">{td.podsvietenieVolba}</span>
           <div className="pgal__led-vyber">
-            {(["bez", "zlta", "modra"] as Svetlo[]).map((s) => (
+            {(["bez", "zlta", "studena"] as Svetlo[]).map((s) => (
               <button
                 key={s}
                 type="button"
@@ -120,8 +139,11 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
                 className={`pgal__ledbtn${svetlo === s ? " is-on" : ""}`}
                 onClick={() => zvolSvetlo(s)}
               >
-                {s !== "bez" && <span className="pgal__ledbod" style={{ background: BODKA[s] }} aria-hidden />}
-                {s === "bez" ? td.bezLed : td.farbaNazov[s]}
+                {/* bodka drží s názvom farby — na úzkom displeji by inak ostala sama v riadku */}
+                <span className="nakup__ledmeno">
+                  {s !== "bez" && <span className="pgal__ledbod" style={{ background: BODKA[s] }} aria-hidden />}
+                  {s === "bez" ? td.bezLed : td.farbaNazov[s]}
+                </span>
                 {s !== "bez" && (
                   <span className="nakup__plus">
                     {td.ledPriplatok.replace("{cena}", eurText(priplatokLed, jazyk))}
@@ -152,27 +174,49 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
             </button>
           ))}
         </div>
-        {/* Po zapnutí hneď ukázať, čo presne zákazník dostane (fotky od klienta, 24. 12. 2026) */}
+        {/* Po zapnutí hneď ukázať, čo presne zákazník dostane (fotky od klienta, 24. 12. 2026).
+            Keď majú cenu obe nožičky, karta nožičky je zároveň prepínač (28. 12. 2026). */}
         {nozicky && (
-          <div className="nakup__nozicky">
-            <figure>
-              <Image src="/nozicky/nozicka.webp" alt={tp.nozickyNazov} width={480} height={480} sizes="96px" />
-              <figcaption>
-                <b>{tp.nozickyNazov}</b>
-                {tp.nozickyParametre}
-                <span className="nakup__nozicky-cena">
-                  {tp.nozickyKus.replace("{cena}", eurText(nohy.nozicka, jazyk))}
-                </span>
-              </figcaption>
-            </figure>
-            <figure>
+          <div
+            className="nakup__nozicky"
+            role={naVyber ? "radiogroup" : undefined}
+            aria-label={naVyber ? tp.nozickyVyber : undefined}
+          >
+            {naVyber && <p className="nakup__nozicky-vyber">{tp.nozickyVyber}</p>}
+            {ponuka.map((t) =>
+              naVyber ? (
+                <button
+                  key={t}
+                  type="button"
+                  role="radio"
+                  aria-checked={typ === t}
+                  className={`nakup__noha${typ === t ? " is-on" : ""}`}
+                  onClick={() => zvolNozicky(true, t)}
+                >
+                  <Image src={NOZICKY[t].foto} alt="" width={480} height={480} sizes="96px" />
+                  <span className="nakup__noha-text">
+                    <b>{nozickaNazov(t)}</b>
+                    {nozickaParametre(t)}
+                    <span className="nakup__nozicky-cena">{kus(NOZICKY[t].cena ?? 0)}</span>
+                  </span>
+                </button>
+              ) : (
+                <figure key={t}>
+                  <Image src={NOZICKY[t].foto} alt={nozickaNazov(t)} width={480} height={480} sizes="96px" />
+                  <figcaption>
+                    <b>{nozickaNazov(t)}</b>
+                    {nozickaParametre(t)}
+                    <span className="nakup__nozicky-cena">{kus(nohy.nozicka)}</span>
+                  </figcaption>
+                </figure>
+              )
+            )}
+            <figure className={naVyber ? "nakup__nozicky-koncovka" : undefined}>
               <Image src="/nozicky/koncovka.webp" alt={koncovkaNazov} width={480} height={480} sizes="96px" />
               <figcaption>
                 <b>{koncovkaNazov}</b>
                 {tp.koncovkaParametre.replace("{nosnost}", String(nohy.nosnostKoncovky))}
-                <span className="nakup__nozicky-cena">
-                  {tp.nozickyKus.replace("{cena}", eurText(nohy.koncovka, jazyk))}
-                </span>
+                <span className="nakup__nozicky-cena">{kus(nohy.koncovka)}</span>
               </figcaption>
             </figure>
           </div>
@@ -181,6 +225,7 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
           <p className="pdetail__nozicky-pozn">
             {tp.nozickySuhrn
               .replace("{noha}", eurText(nohy.noha, jazyk))
+              .replace("{sirka}", String(p.w))
               .replace("{pocet}", String(nohy.pocet))
               .replace("{spolu}", eurText(nohy.spolu, jazyk))}
           </p>
@@ -195,7 +240,9 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
             jazyk={jazyk}
             polozka={{
               // každá kombinácia dekoru, LED a nožičiek je v košíku samostatná položka
-              id: `skrinka-${p.slug}-${dekor.id}${led ? `-led-${led}` : ""}${nozicky ? "-nozicky" : ""}`,
+              id: `skrinka-${p.slug}-${dekor.id}${led ? `-led-${led}` : ""}${
+                nozicky ? `-nozicky${nohy.typ === NOZICKA_PREDVOLENA ? "" : `-${nohy.typ}`}` : ""
+              }`,
               druh: "skrinka",
               slug: p.slug,
               nazov: p.name,
@@ -203,6 +250,7 @@ export default function NakupnyPanel({ p, jazyk = "sk" }: { p: Product; jazyk?: 
               cena,
               obrazok: dekor.image,
               nozicky,
+              ...(nozicky && { nozickyTyp: nohy.typ }),
               ...(led && { led }),
             }}
           />

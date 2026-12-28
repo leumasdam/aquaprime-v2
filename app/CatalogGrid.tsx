@@ -26,7 +26,7 @@ type Rad = Tier | "all" | "led";
    každý rad, LED sa dá objednať aj k Štandardu. */
 const jeLed = (p: Product) =>
   Boolean(p.priceLed) &&
-  p.decors.some((d) => d.led?.zlta?.length || d.led?.modra?.length);
+  p.decors.some((d) => d.led?.zlta?.length || d.led?.studena?.length);
 
 /**
  * Jedna dlaždica katalógu. LED verzia je samostatná položka, nie prepínač na
@@ -46,7 +46,7 @@ function ledFota(katalog: Product[]): Map<string, LedFoto> {
   let predchadzajuci = "";
   for (const p of katalog.filter(jeLed)) {
     const varianty: LedFoto[] = p.decors.flatMap((d) => {
-      const farba = d.led?.zlta?.length ? "zlta" : d.led?.modra?.length ? "modra" : null;
+      const farba = d.led?.zlta?.length ? "zlta" : d.led?.studena?.length ? "studena" : null;
       return farba ? [{ src: d.led![farba]![0], dekor: d.id, farba }] : [];
     });
     if (!varianty.length) continue;

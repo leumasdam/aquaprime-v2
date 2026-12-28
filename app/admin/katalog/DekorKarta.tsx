@@ -228,9 +228,9 @@ export default function DekorKarta({
             <details className="kt-rozsirene">
               <summary>
                 LED vizualizácie
-                {(dekor.led?.zlta?.length || dekor.led?.modra?.length) ? (
+                {(dekor.led?.zlta?.length || dekor.led?.studena?.length) ? (
                   <span className="ad-tag is-b">
-                    {(dekor.led?.zlta?.length ?? 0) + (dekor.led?.modra?.length ?? 0)} fotiek
+                    {(dekor.led?.zlta?.length ?? 0) + (dekor.led?.studena?.length ?? 0)} fotiek
                   </span>
                 ) : null}
               </summary>
@@ -243,11 +243,11 @@ export default function DekorKarta({
                 popis={`${dekor.name} — LED teplá biela`}
                 onZmena={(zlta) => zmen({ led: { ...dekor.led, zlta } })}
               />
-              <h4 className="kt-podnadpis">Modrá</h4>
+              <h4 className="kt-podnadpis">Studená biela</h4>
               <Fotky
-                fotky={dekor.led?.modra ?? []}
-                popis={`${dekor.name} — LED modrá`}
-                onZmena={(modra) => zmen({ led: { ...dekor.led, modra } })}
+                fotky={dekor.led?.studena ?? []}
+                popis={`${dekor.name} — LED studená biela`}
+                onZmena={(studena) => zmen({ led: { ...dekor.led, studena } })}
               />
             </details>
           </>

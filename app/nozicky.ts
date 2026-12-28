@@ -7,12 +7,46 @@
  * sa zasunie do joklu rámu a nožička sa do nej zaskrutkuje. Ceny sú za kus
  * a konečné (predávajúci nie je platiteľ DPH).
  *
+ * 28. 12. 2026 klient doplnil počet nôh podľa šírky skrinky a chce mať na
+ * výber aj druhú nožičku (Ø60 × 110, 400 kg).
+ *
  * Detail, košík aj platba berú príplatok z nozickyZostava(), takže sa
  * každá zmena prejaví všade naraz.
  */
 
-/** nožička Ø50 × 90 mm, závit M10, nosnosť 470 kg — cena za kus */
-export const NOZICKA_CENA = 9.9;
+export type TypNozicky = "50x90" | "60x110";
+
+type Nozicka = {
+  /** priemer tanierika a výška v mm */
+  priemer: number;
+  vyska: number;
+  /** nosnosť jednej nožičky v kg */
+  nosnost: number;
+  /** cena za kus; null = klient ju ešte nedodal a nožička sa neponúka */
+  cena: number | null;
+  foto: string;
+};
+
+export const NOZICKY: Record<TypNozicky, Nozicka> = {
+  "50x90": { priemer: 50, vyska: 90, nosnost: 470, cena: 9.9, foto: "/nozicky/nozicka.webp" },
+  // Klient k nej cenu nenapísal. Keď ju pošle, stačí ju doplniť sem —
+  // na detaile sa z kartičky nožičky stane výber medzi oboma.
+  "60x110": { priemer: 60, vyska: 110, nosnost: 400, cena: null, foto: "/nozicky/nozicka-60.webp" },
+};
+
+/** nožička, ktorú dostane zákazník, keď si nevyberie inú */
+export const NOZICKA_PREDVOLENA: TypNozicky = "50x90";
+
+export const jeTypNozicky = (v: unknown): v is TypNozicky =>
+  typeof v === "string" && Object.prototype.hasOwnProperty.call(NOZICKY, v);
+
+/** nožičky, ktoré sa dajú objednať (majú cenu) */
+export const nozickyVPonuke = (): TypNozicky[] =>
+  (Object.keys(NOZICKY) as TypNozicky[]).filter((t) => NOZICKY[t].cena !== null);
+
+/** „Ø50 × 90 mm" s nedeliteľnými medzerami, nech sa rozmer nezalomí */
+export const rozmerNozicky = (typ: TypNozicky) =>
+  `Ø${NOZICKY[typ].priemer}\u00a0×\u00a0${NOZICKY[typ].vyska}\u00a0mm`;
 
 /** závitová koncovka podľa joklu rámu (strana v mm): cena za kus a nosnosť v kg */
 export const KONCOVKY = {
@@ -22,7 +56,21 @@ export const KONCOVKY = {
 
 export type ProfilRamu = keyof typeof KONCOVKY;
 
+/**
+ * Počet nôh podľa šírky skrinky (klient, 26. 12. 2026): 60 až 100 cm
+ * štyri, 120 cm šesť, 150 až 180 cm osem, 200 cm desať. Šírky medzi tým
+ * (rozmery na mieru) berú počet najbližšej nižšej hranice.
+ */
+export function pocetNoh(sirka: number): number {
+  if (sirka >= 200) return 10;
+  if (sirka >= 150) return 8;
+  if (sirka > 100) return 6;
+  return 4;
+}
+
 export type NozickyZostava = {
+  /** ktorá nožička */
+  typ: TypNozicky;
   /** strana joklu rámu v mm — podľa nej sa vyberá koncovka */
   profil: ProfilRamu;
   /** koľko kompletných nôh skrinka má */
@@ -42,22 +90,26 @@ export type NozickyZostava = {
 /**
  * Z čoho sa skladajú nohy danej skrinky a koľko stoja.
  *
- * Klient zatiaľ nepovedal, ktoré skrinky majú rám z joklu 40 × 40 a či
- * dlhé skrinky stoja na viac ako štyroch nohách. Kým to nepovie, počíta sa
- * pri každej skrinke jokel 30 × 30 a štyri nohy. Keď to povie, pravidlo
- * (podľa rozmerov skrinky) patrí sem, nikam inam.
+ * Klient zatiaľ nepovedal, ktoré skrinky majú rám z joklu 40 × 40. Kým to
+ * nepovie, počíta sa pri každej skrinke jokel 30 × 30. Pravidlo patrí sem,
+ * nikam inam. Nožička bez ceny sa nahradí predvolenou.
  */
-export function nozickyZostava(skrinka: { w: number; d: number; h: number }): NozickyZostava {
-  void skrinka; // rozmery zatiaľ nerozhodujú, pozri komentár vyššie
+export function nozickyZostava(
+  skrinka: { w: number; d: number; h: number },
+  typ: TypNozicky = NOZICKA_PREDVOLENA,
+): NozickyZostava {
+  const pouzita = NOZICKY[typ]?.cena != null ? typ : NOZICKA_PREDVOLENA;
+  const cenaNozicky = NOZICKY[pouzita].cena ?? 0;
   const profil: ProfilRamu = 30;
-  const pocet = 4;
+  const pocet = pocetNoh(skrinka.w);
   const k = KONCOVKY[profil];
   // v centoch, aby súčet nezaokrúhľoval ako 17,300000000000004
-  const nohaCenty = Math.round(NOZICKA_CENA * 100) + Math.round(k.cena * 100);
+  const nohaCenty = Math.round(cenaNozicky * 100) + Math.round(k.cena * 100);
   return {
+    typ: pouzita,
     profil,
     pocet,
-    nozicka: NOZICKA_CENA,
+    nozicka: cenaNozicky,
     koncovka: k.cena,
     nosnostKoncovky: k.nosnost,
     noha: nohaCenty / 100,

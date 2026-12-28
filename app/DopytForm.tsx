@@ -57,8 +57,8 @@ export default function DopytForm({ jazyk = "sk" }: { jazyk?: Jazyk }) {
         .replace("{nozicky}", q.get("nozicky") === "1" ? tp.dopytNozicky : "")
         .replace(
           "{led}",
-          q.get("led") === "zlta" || q.get("led") === "modra"
-            ? tp.dopytLed.replace("{farba}", SLOVNIKY[jazyk].detail.farba[q.get("led") as "zlta" | "modra"])
+          q.get("led") === "zlta" || q.get("led") === "studena"
+            ? tp.dopytLed.replace("{farba}", SLOVNIKY[jazyk].detail.farba[q.get("led") as "zlta" | "studena"])
             : ""
         )
     );

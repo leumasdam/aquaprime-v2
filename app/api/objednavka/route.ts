@@ -3,7 +3,7 @@ import { mailNastaveny, posliMail } from "../_lib/mail";
 import { mailHtml, type MailBlok } from "../_lib/sablona";
 import { encode, PaymentOptions, CurrencyCode } from "bysquare/pay";
 import { ipZ, prekrocenyLimit } from "../_lib/limit";
-import { prepocitaj } from "../platba/_lib/suma";
+import { dorucenieZ, prepocitaj } from "../platba/_lib/suma";
 import { nacitajSkrinky } from "../../katalog/skrinky";
 import { nacitajAkvaria } from "../../katalog/akvaria";
 
@@ -26,6 +26,7 @@ type Polozka = {
   druh?: unknown;
   slug?: unknown;
   nozicky?: unknown;
+  nozickyTyp?: unknown;
   led?: unknown;
 };
 
@@ -62,11 +63,12 @@ export async function POST(req: Request) {
   }
 
   // suma z katalógu — klientovi neveríme ani cenu, ani počet položiek
-  const prepocet = prepocitaj(await nacitajSkrinky(), await nacitajAkvaria(), vstup, b.odber === true);
+  const sposob = dorucenieZ(b.sposobDorucenia, b.odber);
+  const prepocet = prepocitaj(await nacitajSkrinky(), await nacitajAkvaria(), vstup, sposob);
   if (!prepocet.ok) {
     return NextResponse.json({ ok: false, error: prepocet.dovod }, { status: 400 });
   }
-  const { spolu, doprava, zaloha, doplatok } = prepocet;
+  const { spolu, doprava, dopravaDohodou, zaloha, doplatok } = prepocet;
 
   /* Číslo objednávky: deň + čas na sekundy, čitateľné pri telefonáte.
      Do 13. 10. 2026 bolo len na minúty — dve objednávky v tej istej minúte
@@ -136,8 +138,15 @@ export async function POST(req: Request) {
 
   const suhrnRiadky: [string, string][] = [
     ...polozkyRiadky,
-    ["Doprava", doprava === 0 ? "zdarma" : eur(doprava)],
-    ["Spolu", eur(spolu)],
+    [
+      "Doprava",
+      dopravaDohodou
+        ? "TOPTRANS, cenu dohodneme telefonicky"
+        : doprava === 0
+          ? "zdarma"
+          : eur(doprava),
+    ],
+    ["Spolu", dopravaDohodou ? `${eur(spolu)} + doprava TOPTRANS` : eur(spolu)],
   ];
 
   const adresa = [text(b.ulica, 160), `${text(b.psc, 12)} ${text(b.mesto, 80)}`.trim(), text(b.poschodie, 80)]
@@ -156,18 +165,24 @@ export async function POST(req: Request) {
     ...(firmaZakaznika ? ([["Firma", `${firmaZakaznika}${ico ? `, IČO ${ico}` : ""}`]] as [string, string][]) : []),
     ...(dodanie ? ([["Spôsob dodania", dodanie]] as [string, string][]) : []),
     ...(platba ? ([["Platba", platba]] as [string, string][]) : []),
-    b.odber === true ? ["Miesto odberu", MIESTO_ODBERU] : ["Doručenie", adresa || "—"],
+    sposob === "odber" ? ["Miesto odberu", MIESTO_ODBERU] : ["Doručenie", adresa || "—"],
   ];
   const poznamka = text(b.poznamka, 2000);
 
+  // pri TOPTRANS cena dopravy v sume nie je — nech to v maile nezapadne
+  const toptransPozn = dopravaDohodou
+    ? " Cenu dopravy TOPTRANS s vami dohodneme telefonicky pred odoslaním."
+    : "";
   const platbaBloky: MailBlok[] = [
     {
       typ: "suma",
       popis: "Záloha 30 %",
       hodnota: eur(zaloha),
-      poznamka: iban
-        ? `Zvyšok ${eur(doplatok)} zaplatíte pri prevzatí.`
-        : `Platobné údaje k zálohe pošleme v samostatnom e-maile. Zvyšok ${eur(doplatok)} zaplatíte pri prevzatí.`,
+      poznamka:
+        (iban
+          ? `Zvyšok ${eur(doplatok)} zaplatíte pri prevzatí.`
+          : `Platobné údaje k zálohe pošleme v samostatnom e-maile. Zvyšok ${eur(doplatok)} zaplatíte pri prevzatí.`) +
+        toptransPozn,
     },
     ...(platbaRiadky.length ? ([{ typ: "tabulka", riadky: platbaRiadky }] as MailBlok[]) : []),
     ...(iban

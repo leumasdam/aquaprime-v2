@@ -12,8 +12,8 @@ export type Decor = {
   /** vizuál dekoru: "#hex" = lak, "/cesta" = textúra z fotky; 2 položky = kombinácia (delený swatch) */
   swatch: string[];
   images: string[];
-  /** vizualizácie s LED podsvietením — teplé (zlta) a modré (modra) */
-  led?: { zlta?: string[]; modra?: string[] };
+  /** vizualizácie s LED podsvietením — teplá biela (zlta) a studená biela (studena) */
+  led?: { zlta?: string[]; studena?: string[] };
   /** fotky nie sú z tohto konkrétneho produktu */
   inherited?: boolean;
   /**
@@ -144,15 +144,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-2d-04.webp",
             "/img/products/led/led-black-matt-zlta-2d-05.webp",
             "/img/products/led/led-black-matt-zlta-2d-06.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-2d-01.webp",
-            "/img/products/led/led-black-matt-modra-2d-02.webp",
-            "/img/products/led/led-black-matt-modra-2d-03.webp",
-            "/img/products/led/led-black-matt-modra-2d-04.webp",
-            "/img/products/led/led-black-matt-modra-2d-05.webp",
-            "/img/products/led/led-black-matt-modra-2d-06.webp",
-            "/img/products/led/led-black-matt-modra-2d-07.webp"
           ]
         },
         "inherited": true,
@@ -213,14 +204,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-cool-white-zlta-2d-04.webp",
             "/img/products/led/led-cool-white-zlta-2d-05.webp",
             "/img/products/led/led-cool-white-zlta-2d-06.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-cool-white-modra-2d-01.webp",
-            "/img/products/led/led-cool-white-modra-2d-02.webp",
-            "/img/products/led/led-cool-white-modra-2d-03.webp",
-            "/img/products/led/led-cool-white-modra-2d-04.webp",
-            "/img/products/led/led-cool-white-modra-2d-05.webp",
-            "/img/products/led/led-cool-white-modra-2d-06.webp"
           ]
         },
         "inherited": true,
@@ -401,15 +384,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-2d-04.webp",
             "/img/products/led/led-black-matt-zlta-2d-05.webp",
             "/img/products/led/led-black-matt-zlta-2d-06.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-2d-01.webp",
-            "/img/products/led/led-black-matt-modra-2d-02.webp",
-            "/img/products/led/led-black-matt-modra-2d-03.webp",
-            "/img/products/led/led-black-matt-modra-2d-04.webp",
-            "/img/products/led/led-black-matt-modra-2d-05.webp",
-            "/img/products/led/led-black-matt-modra-2d-06.webp",
-            "/img/products/led/led-black-matt-modra-2d-07.webp"
           ]
         }
       },
@@ -464,14 +438,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-cool-white-zlta-2d-04.webp",
             "/img/products/led/led-cool-white-zlta-2d-05.webp",
             "/img/products/led/led-cool-white-zlta-2d-06.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-cool-white-modra-2d-01.webp",
-            "/img/products/led/led-cool-white-modra-2d-02.webp",
-            "/img/products/led/led-cool-white-modra-2d-03.webp",
-            "/img/products/led/led-cool-white-modra-2d-04.webp",
-            "/img/products/led/led-cool-white-modra-2d-05.webp",
-            "/img/products/led/led-cool-white-modra-2d-06.webp"
           ]
         }
       },
@@ -653,15 +619,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-2d-04.webp",
             "/img/products/led/led-black-matt-zlta-2d-05.webp",
             "/img/products/led/led-black-matt-zlta-2d-06.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-2d-01.webp",
-            "/img/products/led/led-black-matt-modra-2d-02.webp",
-            "/img/products/led/led-black-matt-modra-2d-03.webp",
-            "/img/products/led/led-black-matt-modra-2d-04.webp",
-            "/img/products/led/led-black-matt-modra-2d-05.webp",
-            "/img/products/led/led-black-matt-modra-2d-06.webp",
-            "/img/products/led/led-black-matt-modra-2d-07.webp"
           ]
         },
         "inherited": true,
@@ -722,14 +679,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-cool-white-zlta-2d-04.webp",
             "/img/products/led/led-cool-white-zlta-2d-05.webp",
             "/img/products/led/led-cool-white-zlta-2d-06.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-cool-white-modra-2d-01.webp",
-            "/img/products/led/led-cool-white-modra-2d-02.webp",
-            "/img/products/led/led-cool-white-modra-2d-03.webp",
-            "/img/products/led/led-cool-white-modra-2d-04.webp",
-            "/img/products/led/led-cool-white-modra-2d-05.webp",
-            "/img/products/led/led-cool-white-modra-2d-06.webp"
           ]
         },
         "inherited": true,
@@ -944,12 +893,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -1137,12 +1080,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -1344,12 +1281,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -1566,12 +1497,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -1759,12 +1684,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -1966,12 +1885,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -2188,12 +2101,6 @@ export const SEED_PRODUKTY: Product[] = [
             "/img/products/led/led-black-matt-zlta-3d-02.webp",
             "/img/products/led/led-black-matt-zlta-3d-03.webp",
             "/img/products/led/led-black-matt-zlta-3d-04.webp"
-          ],
-          "modra": [
-            "/img/products/led/led-black-matt-modra-3d-01.webp",
-            "/img/products/led/led-black-matt-modra-3d-02.webp",
-            "/img/products/led/led-black-matt-modra-3d-03.webp",
-            "/img/products/led/led-black-matt-modra-3d-04.webp"
           ]
         },
         "inherited": true,
@@ -5867,7 +5774,7 @@ export function cenaEur(p: Product): number | null {
 }
 
 /** Farba LED podsvietenia, ktorú si zákazník objednal. */
-export type LedFarba = "zlta" | "modra";
+export type LedFarba = "zlta" | "studena";
 
 /**
  * Plná cena skrinky s LED podsvietením, alebo null, keď LED verzia nemá

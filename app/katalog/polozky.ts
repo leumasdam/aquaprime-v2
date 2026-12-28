@@ -157,7 +157,7 @@ export function normalizujSet(vstup: Set): Set {
     cena: cena !== null && Number.isFinite(cena) && cena > 0 ? Math.round(cena * 100) / 100 : null,
   };
   // LED cena má zmysel len s LED fotkami aspoň v jednom prevedení
-  const maLed = prevedenia.some((p) => p.led?.zlta?.length || p.led?.modra?.length);
+  const maLed = prevedenia.some((p) => p.led?.zlta?.length || p.led?.studena?.length);
   if (maLed && cenaLed !== null && Number.isFinite(cenaLed) && cenaLed > 0) s.cenaLed = Math.round(cenaLed * 100) / 100;
   if (vstup.novinka) s.novinka = true;
   if (vstup.skryta) s.skryta = true;

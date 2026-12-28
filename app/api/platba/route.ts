@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { centy, stripe, zaklad } from "./_lib/stripe";
-import { prepocitaj } from "./_lib/suma";
+import { dorucenieZ, prepocitaj } from "./_lib/suma";
 import { nacitajSkrinky } from "../../katalog/skrinky";
 import { nacitajAkvaria } from "../../katalog/akvaria";
 import { ipZ, prekrocenyLimit } from "../_lib/limit";
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     await nacitajSkrinky(),
     await nacitajAkvaria(),
     (b.polozky as { slug?: unknown; druh?: unknown; ks?: unknown }[]) ?? [],
-    b.dorucenie === "odber",
+    dorucenieZ(b.dorucenie),
   );
   if (!p.ok) {
     return NextResponse.json({ ok: false, error: p.dovod }, { status: 400 });
@@ -78,9 +78,9 @@ export async function POST(req: Request) {
             unit_amount: centy(p.zaloha),
             product_data: {
               name: `Záloha 30 % — objednávka ${cislo}`,
-              description: `Z celkovej sumy ${p.spolu.toFixed(2)} €. Zvyšok ${p.doplatok.toFixed(
-                2,
-              )} € zaplatíte pri prevzatí.`,
+              description: `Z celkovej sumy ${p.spolu.toFixed(2)} €${
+                p.dopravaDohodou ? " bez dopravy TOPTRANS" : ""
+              }. Zvyšok ${p.doplatok.toFixed(2)} € zaplatíte pri prevzatí.`,
             },
           },
         },

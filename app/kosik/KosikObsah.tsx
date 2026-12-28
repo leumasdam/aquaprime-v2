@@ -6,18 +6,22 @@ import { useEffect, useMemo, useState } from "react";
 import { eur, useKosik, type PolozkaKosika } from "../kosik-store";
 import { AQUARIUMS } from "../aquariums";
 import { cenaEur, cenaLedEur, nafoteneDekory, type LedFarba } from "../products";
-import { nozickyZostava } from "../nozicky";
+import { NOZICKA_PREDVOLENA, nozickyZostava, rozmerNozicky } from "../nozicky";
 import { useKatalog } from "../katalog/KatalogProvider";
 import { suggestTank } from "../configurator-logic";
 import { odkaz, type Jazyk } from "../jazyk";
 import { SLOVNIKY } from "../preklady";
 
-const DOPRAVA_ZDARMA_OD = 500;
 const KURIER = 39;
 
-/** poradie musí sedieť so zoznamom `dorucenie` v slovníku */
+/**
+ * Poradie musí sedieť so zoznamom `dorucenie` v slovníku. Cena null je
+ * individuálna (TOPTRANS): dohodne sa telefonicky a v sume košíka nie je.
+ * Od 28. 12. 2026 už doprava nad 500 € nie je zdarma.
+ */
 const DORUCENIE = [
   { id: "kurier", cena: KURIER },
+  { id: "toptrans", cena: null },
   { id: "odber", cena: 0 },
 ] as const;
 
@@ -186,13 +190,33 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
     setTermin(`${f2(od)} – ${f2(doo)}`);
   }, [jazyk]);
 
-  const doprava =
-    dorucenie === "odber" || suma >= DOPRAVA_ZDARMA_OD || suma === 0 ? 0 : KURIER;
-  const spolu = suma + doprava;
+  /* Košík si pamätá cenu z chvíle, keď doň zákazník skrinku pridal. Platba
+     ju počíta nanovo z katalógu, takže po zmene cenníka alebo pravidla pre
+     nožičky by zákazník videl inú sumu, než akú zaplatí. Cenu preto držíme
+     podľa aktuálneho katalógu. */
+  useEffect(() => {
+    if (!pripravene) return;
+    for (const p of polozky) {
+      if (p.druh !== "skrinka") continue;
+      const prod = katalog.find((x) => x.slug === p.slug);
+      if (!prod) continue;
+      const zaklad = p.led ? cenaLedEur(prod) : cenaEur(prod);
+      if (zaklad === null) continue;
+      const nohy = p.nozicky ? nozickyZostava(prod, p.nozickyTyp).spolu : 0;
+      const cena = Math.round((zaklad + nohy) * 100) / 100;
+      if (Math.abs(cena - p.cena) > 0.004) {
+        nahrad(p.id, { ...p, cena });
+        return; // po jednej, ďalšia príde v nasledujúcom prechode
+      }
+    }
+  }, [polozky, katalog, pripravene, nahrad]);
+
+  const doprava = dorucenie === "kurier" && suma > 0 ? KURIER : 0;
+  /** TOPTRANS: cena dopravy sa dohodne telefonicky, v sume nie je */
+  const dopravaDohodou = dorucenie === "toptrans";
+  const spolu = Math.round((suma + doprava) * 100) / 100;
   const zaloha = Math.round(spolu * ZALOHA_PODIEL * 100) / 100;
-  const doZdarma = Math.max(0, DOPRAVA_ZDARMA_OD - suma);
-  const pokrok = Math.min(100, (suma / DOPRAVA_ZDARMA_OD) * 100);
-  const potrebnaAdresa = dorucenie === "kurier";
+  const potrebnaAdresa = dorucenie !== "odber";
 
   const mozeOdoslat =
     f.meno.trim().length > 1 &&
@@ -247,7 +271,7 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
             nazov: td.podsvietenieVolba,
             pozn: t.navrhLedPozn.replace("{skrinka}", prod.name),
             priplatok: sLed - zaklad,
-            obrazok: dekor?.led?.zlta?.[0] ?? dekor?.led?.modra?.[0] ?? null,
+            obrazok: dekor?.led?.zlta?.[0] ?? dekor?.led?.studena?.[0] ?? null,
             povodna: p,
             dekorId: dekor?.id ?? "",
           });
@@ -325,7 +349,7 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
     nahrad(p.id, {
       ...p,
       id: `${p.id}-nozicky`,
-      variant: `${p.variant} · ${tp.nozickyVariant}`,
+      variant: `${p.variant} · ${tp.nozickyVariant} ${rozmerNozicky(NOZICKA_PREDVOLENA)}`,
       cena: Math.round((p.cena + n.priplatok) * 100) / 100,
       nozicky: true,
     });
@@ -368,9 +392,10 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
           suma,
           doprava,
           spolu,
-          dorucenie: t.dorucenie[dorucenie === "kurier" ? 0 : 1][0],
-          // server si sumu prepočíta z katalógu sám; potrebuje vedieť len to,
-          // či je osobný odber (bez dopravy) — popis vyššie je iba text do mailu
+          dorucenie: t.dorucenie[DORUCENIE.findIndex((d) => d.id === dorucenie)][0],
+          // server si sumu prepočíta z katalógu sám; potrebuje vedieť len spôsob
+          // doručenia — popis vyššie je iba text do mailu
+          sposobDorucenia: dorucenie,
           odber: dorucenie === "odber",
           platba: sposob === "karta" ? t.platbaKarta : t.platbaPrevod,
           ...f,
@@ -394,6 +419,7 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
               druh: x.druh,
               ks: x.ks,
               nozicky: x.nozicky === true,
+              nozickyTyp: x.nozickyTyp,
               led: x.led,
             })),
           }),
@@ -645,7 +671,7 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
                     {n.druh === "led" && (
                       <>
                         <b>+{eur(n.priplatok)}</b>
-                        {(["zlta", "modra"] as LedFarba[]).map((farba) => (
+                        {(["zlta", "studena"] as LedFarba[]).map((farba) => (
                           <button key={farba} type="button" onClick={() => sLedom(n, farba)} className="kos__pridaj">
                             <span className={`kos__ledbod kos__ledbod--${farba}`} aria-hidden />
                             {td.farbaNazov[farba]}
@@ -688,7 +714,7 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
                   <span>{t.dorucenie[i][1]}</span>
                 </span>
                 <span className="kos__volba-cena">
-                  {d.cena === 0 || suma >= DOPRAVA_ZDARMA_OD ? t.zdarma : eur(d.cena)}
+                  {d.cena === null ? t.dopravaDohodou : d.cena === 0 ? t.zdarma : eur(d.cena)}
                 </span>
               </label>
             ))}
@@ -820,17 +846,6 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
         <div className="kos__sum">
           <h2 className="kos__sum-title">{t.suhrnTitul}</h2>
 
-          {doprava > 0 && (
-            <div className="kos__zdarma">
-              <div className="kos__zdarma-bar">
-                <i style={{ width: `${pokrok}%` }} />
-              </div>
-              <span>
-                {t.zdarmaChybaA} <b>{eur(doZdarma)}</b>
-              </span>
-            </div>
-          )}
-
           <div className="kos__sumrow">
             <span>
               {t.tovar} ({pocet} {t.ks})
@@ -839,8 +854,8 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
           </div>
           <div className="kos__sumrow">
             <span>{t.doprava}</span>
-            <b className={doprava === 0 ? "kos__zdarma-text" : ""}>
-              {doprava === 0 ? t.zdarma : eur(doprava)}
+            <b className={doprava === 0 && !dopravaDohodou ? "kos__zdarma-text" : ""}>
+              {dopravaDohodou ? t.dopravaDohodou : doprava === 0 ? t.zdarma : eur(doprava)}
             </b>
           </div>
           <div className="kos__sumrow kos__sumrow--total">
@@ -855,6 +870,7 @@ export default function KosikObsah({ jazyk = "sk" }: { jazyk?: Jazyk }) {
             <span>{t.priPrevzati}</span>
             <b>{eur(spolu - zaloha)}</b>
           </div>
+          {dopravaDohodou && <p className="kos__sum-pozn">{t.dopravaDohodouPozn}</p>}
 
           {chyba && <p className="kos__chyba">{chyba}</p>}
 

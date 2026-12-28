@@ -104,7 +104,10 @@ export default function ObchodnePodmienky() {
         náhradný termín alebo zrušenie objednávky s vrátením uhradenej sumy.
       </p>
       <p>
-        Spôsob dodania a jeho cena sú uvedené v košíku pred odoslaním objednávky. Osobný
+        Spôsob dodania a jeho cena sú uvedené v košíku pred odoslaním objednávky. Pri
+        doprave prepravnou spoločnosťou TOPTRANS sa cena určuje individuálne podľa rozmeru
+        zásielky a miesta dodania; predávajúci ju kupujúcemu oznámi a dohodne s ním pred
+        odoslaním tovaru. Osobný
         odber je možný na adrese Hliník nad Váhom 243, 014 01 Bytča po dohode
         termínu. Vynesenie na poschodie a osadenie skrinky sú samostatné služby; ich
         dostupnosť a cenu treba dohodnúť vopred.

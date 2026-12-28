@@ -83,11 +83,11 @@ export function normalizujDekor(dek: Decor): Decor {
     };
     if (chyba) out.chyba = true;
     const zlta = (dek.led?.zlta ?? []).map(String).filter(Boolean);
-    const modra = (dek.led?.modra ?? []).map(String).filter(Boolean);
-    if (!chyba && (zlta.length || modra.length)) {
+    const studena = (dek.led?.studena ?? []).map(String).filter(Boolean);
+    if (!chyba && (zlta.length || studena.length)) {
       out.led = {};
       if (zlta.length) out.led.zlta = zlta;
-      if (modra.length) out.led.modra = modra;
+      if (studena.length) out.led.studena = studena;
     }
     // štítky „ilustračné" preberáme len keď dávajú zmysel
     if (dek.inherited && !chyba) {
@@ -220,7 +220,7 @@ export function chybyDekorov(
       if (!dek.swatch.length) ch(kde, `Dekor „${dek.name || dek.id}" nemá vzorku farby.`);
       for (const v of dek.swatch)
         if (!povolenaVzorka(v)) ch(kde, `Dekor „${dek.name || dek.id}" má neplatnú vzorku farby.`);
-      for (const src of [...dek.images, ...(dek.led?.zlta ?? []), ...(dek.led?.modra ?? [])])
+      for (const src of [...dek.images, ...(dek.led?.zlta ?? []), ...(dek.led?.studena ?? [])])
         if (!povolenaFotka(src)) ch(kde, `Dekor „${dek.name || dek.id}" má fotku z nepovolenej adresy.`);
     });
     return;

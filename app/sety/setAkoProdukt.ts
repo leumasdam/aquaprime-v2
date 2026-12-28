@@ -33,10 +33,10 @@ export function setAkoProdukt(s: Set, t: Slovnik["sety"]): Product {
 }
 
 /** Titulná LED fotka setu (prvý dekor s LED vizualizáciou) — na LED dlaždicu v katalógu. */
-export function setLed(s: Set): { src: string; dekor: string; farba: "zlta" | "modra" } | null {
+export function setLed(s: Set): { src: string; dekor: string; farba: "zlta" | "studena" } | null {
   for (const d of s.prevedenia) {
     if (d.chyba) continue;
-    const farba = d.led?.zlta?.length ? "zlta" : d.led?.modra?.length ? "modra" : null;
+    const farba = d.led?.zlta?.length ? "zlta" : d.led?.studena?.length ? "studena" : null;
     if (farba) return { src: d.led![farba]![0], dekor: d.id, farba };
   }
   return null;

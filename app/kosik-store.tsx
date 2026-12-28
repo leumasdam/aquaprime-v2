@@ -8,6 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import type { TypNozicky } from "./nozicky";
 
 /**
  * Košík. Žije v localStorage, takže prežije zavretie prehliadača — pri nábytku
@@ -30,8 +31,28 @@ export type PolozkaKosika = {
   /** skrinka s nastaviteľnými nožičkami — platba k nej pripočíta príplatok (app/nozicky.ts) */
   nozicky?: boolean;
   /** skrinka s LED podsvietením — platba počíta cenu LED verzie (cenaLedEur) */
-  led?: "zlta" | "modra";
+  led?: "zlta" | "studena";
+  /** ktorá nožička (app/nozicky.ts); bez údaja predvolená */
+  nozickyTyp?: TypNozicky;
 };
+
+/**
+ * Košíky spred 28. 12. 2026 môžu mať LED „modra". Modrá z ponuky vypadla
+ * a nahradila ju studená biela za rovnakú cenu, tak položku prepíšeme,
+ * nech zákazník neobjedná farbu, ktorá už nie je.
+ */
+function prenesStare(polozky: PolozkaKosika[]): PolozkaKosika[] {
+  return polozky.map((x) =>
+    (x.led as string | undefined) === "modra"
+      ? {
+          ...x,
+          led: "studena" as const,
+          id: x.id.replace("-led-modra", "-led-studena"),
+          variant: x.variant.replace("LED modrá", "LED studená biela").replace("LED blue", "LED cold white"),
+        }
+      : x,
+  );
+}
 
 type Kontext = {
   polozky: PolozkaKosika[];
@@ -56,7 +77,7 @@ export function KosikProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const ulozene = localStorage.getItem(KEY);
-      if (ulozene) setPolozky(JSON.parse(ulozene));
+      if (ulozene) setPolozky(prenesStare(JSON.parse(ulozene)));
     } catch {
       /* poškodený obsah — začíname s prázdnym */
     }

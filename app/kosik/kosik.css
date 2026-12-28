@@ -274,9 +274,9 @@
   background: #ffd9a0;
   color: #ffd9a0;
 }
-.kos__ledbod--modra {
-  background: #5fb8ff;
-  color: #5fb8ff;
+.kos__ledbod--studena {
+  background: #c4dcff;
+  color: #c4dcff;
 }
 @media (max-width: 640px) {
   .kos__navrh {
@@ -983,4 +983,12 @@
 }
 .kos__zaloha-sepa b {
   color: #e8a047;
+}
+
+/* TOPTRANS: cena dopravy nie je v sume (28. 12. 2026) */
+.kos__sum-pozn {
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }

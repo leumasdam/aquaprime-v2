@@ -14297,3 +14297,54 @@ a.mat-interiors__item {
   font-weight: 600;
   color: var(--ink-90);
 }
+
+/* výber z dvoch nožičiek (28. 12. 2026) — karta nožičky je zároveň prepínač */
+.nakup__nozicky-vyber {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+.nakup__noha {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.nakup__noha:hover {
+  border-color: var(--ink-soft);
+}
+.nakup__noha.is-on {
+  border-color: var(--cyan-led);
+  background: rgba(80, 199, 231, 0.08);
+}
+.nakup__noha-text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.nakup__noha-text b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--ink-90);
+}
+.nakup__nozicky-koncovka {
+  grid-column: 1 / -1;
+}
+
+/* bodka farby LED ostáva pri názve, aj keď sa názov zalomí (28. 12. 2026) */
+.nakup__ledmeno .pgal__ledbod {
+  display: inline-block;
+  margin-right: 7px;
+  vertical-align: 0.06em;
+}

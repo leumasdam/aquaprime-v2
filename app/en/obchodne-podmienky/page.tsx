@@ -113,7 +113,10 @@ export default function TermsAndConditions() {
       </p>
       <p>
         The delivery method and its price are shown in the cart before the order is
-        submitted. Personal pickup is possible at{" "}
+        submitted. For delivery by the carrier TOPTRANS the price is set individually,
+        based on the size of the shipment and the place of delivery; the seller tells the
+        buyer the price and agrees it with them before the goods are dispatched. Personal
+        pickup is possible at{" "}
         Hliník nad Váhom 243, 014 01 Bytča, Slovakia once a time is agreed. Carrying the goods to an
         upper floor and installing the cabinet are separate services; their availability and
         price must be agreed in advance.

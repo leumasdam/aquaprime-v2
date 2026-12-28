@@ -11,14 +11,20 @@ import Swatch from "./Swatch";
 import { VT } from "./vt";
 import { dekorNazov, radText, type Jazyk } from "./jazyk";
 import { SLOVNIKY } from "./preklady";
-import { UDALOST_NOZICKY } from "./nozicky";
+import {
+  jeTypNozicky,
+  NOZICKA_PREDVOLENA,
+  NOZICKY,
+  UDALOST_NOZICKY,
+  type TypNozicky,
+} from "./nozicky";
 
-type Svetlo = "bez" | "zlta" | "modra";
+type Svetlo = "bez" | "zlta" | "studena";
 
 const SVETLA: { id: Svetlo; label: string; bodka?: string }[] = [
   { id: "bez", label: "bezLed" },
   { id: "zlta", label: "teplaBiela", bodka: "#ffd9a0" },
-  { id: "modra", label: "modra", bodka: "#5fb8ff" },
+  { id: "studena", label: "studena", bodka: "#c4dcff" },
 ];
 
 /** náhľad v rade pod fotkou — rovnaké usadenie k hrane ako hlavná fotka */
@@ -46,7 +52,7 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
     const i = dekor ? p.decors.findIndex((d) => d.id === dekor) : -1;
     if (i >= 0) setDecorIdx(i);
     const led = q.get("led");
-    if (led === "zlta" || led === "modra") setSvetlo(led);
+    if (led === "zlta" || led === "studena") setSvetlo(led);
   }, [p]);
 
   /* Keď sa LED dá objednať, vyberá sa v nákupnom paneli (NakupnyPanel)
@@ -57,7 +63,7 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
     if (!ledVPaneli) return;
     const on = (e: Event) => {
       const s = (e as CustomEvent).detail;
-      if (s === "bez" || s === "zlta" || s === "modra") {
+      if (s === "bez" || s === "zlta" || s === "studena") {
         setSvetlo(s);
         setImgIdx(0);
       }
@@ -68,15 +74,19 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
 
   /* Nožičky sa vyberajú v nákupnom paneli. Fotky skriniek sú bez nich,
      tak sa pri zapnutí na fotke ukáže aspoň samotná nožička. */
-  const [nozicky, setNozicky] = useState(false);
+  const [nozicky, setNozicky] = useState<TypNozicky | null>(null);
   useEffect(() => {
-    const on = (e: Event) => setNozicky(Boolean((e as CustomEvent).detail));
+    // panel posiela typ nožičky, alebo false, keď ju zákazník vypne
+    const on = (e: Event) => {
+      const d = (e as CustomEvent).detail;
+      setNozicky(jeTypNozicky(d) ? d : d ? NOZICKA_PREDVOLENA : null);
+    };
     window.addEventListener(UDALOST_NOZICKY, on);
     return () => window.removeEventListener(UDALOST_NOZICKY, on);
   }, []);
 
   /* dostupné farby podsvietenia pre tento dekor */
-  const svetla = SVETLA.filter((s) => s.id === "bez" || decor.led?.[s.id as "zlta" | "modra"]?.length);
+  const svetla = SVETLA.filter((s) => s.id === "bez" || decor.led?.[s.id as "zlta" | "studena"]?.length);
   const aktivne: Svetlo = svetla.some((s) => s.id === svetlo) ? svetlo : "bez";
   const zoznam = aktivne === "bez" ? decor.images : (decor.led?.[aktivne] ?? decor.images);
   const i = Math.max(0, Math.min(imgIdx, zoznam.length - 1));
@@ -132,7 +142,7 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
         )}
         {nozicky && !chyba && (
           <span className="pgal__nozicky">
-            <Image src="/nozicky/nozicka.webp" alt="" width={480} height={480} sizes="72px" />
+            <Image src={NOZICKY[nozicky].foto} alt="" width={480} height={480} sizes="72px" />
             <span>{tp.nozickyStitok}</span>
           </span>
         )}
@@ -198,7 +208,7 @@ export default function ProductGallery({ p, jazyk = "sk" }: { p: Product; jazyk?
                 }}
               >
                 {s.bodka && <span className="pgal__ledbod" style={{ background: s.bodka }} aria-hidden />}
-                {tp[s.label as "bezLed" | "teplaBiela" | "modra"]}
+                {tp[s.label as "bezLed" | "teplaBiela" | "studena"]}
               </button>
             ))}
           </div>
