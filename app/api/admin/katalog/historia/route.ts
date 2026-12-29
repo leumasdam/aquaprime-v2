@@ -4,7 +4,7 @@
 import { NextResponse } from "next/server";
 import { historia, type Kolekcia } from "../../../../katalog/uloziste";
 
-const KOLEKCIE: Kolekcia[] = ["skrinky", "akvaria", "sety"];
+const KOLEKCIE: Kolekcia[] = ["skrinky", "akvaria", "sety", "realizacie"];
 
 export const dynamic = "force-dynamic";
 

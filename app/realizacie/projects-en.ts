@@ -1,4 +1,4 @@
-import type { Project } from "./projects";
+import { projects, type Project } from "./projects";
 
 /**
  * Anglické znenie popisov záberov. Slovenské originály v `projects.ts` sú
@@ -46,8 +46,17 @@ const TEXTY_EN: Record<string, TextEN> = {
   },
 };
 
-/** Projekt s textami v danom jazyku; neznáme id ostáva po slovensky. */
+const POVODNE = new Map(projects.map((p) => [p.id, p]));
+
+/**
+ * Projekt s textami v danom jazyku. Preklad platí len pre pôvodný záber,
+ * ktorého slovenské texty klient v administrácii nezmenil. Fotky, ktoré
+ * pridal alebo prepísal, ostávajú po slovensky — inak by anglická stránka
+ * ukazovala preklad textu, ktorý na webe už nie je.
+ */
 export function projektEN(p: Project): Project {
   const t = TEXTY_EN[p.id];
-  return t ? { ...p, ...t } : p;
+  const o = POVODNE.get(p.id);
+  const nezmeneny = o && o.title === p.title && o.detail === p.detail && o.review === p.review;
+  return t && nezmeneny ? { ...p, ...t } : p;
 }

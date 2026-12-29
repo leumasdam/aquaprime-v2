@@ -22,13 +22,16 @@ export default function HistoriaVerzii({
   onSpat,
   kolekcia = "skrinky",
   spat = "← Všetky skrinky",
+  celok = "celý katalóg",
   obnov: obnovVerziu,
 }: {
   onUlozene: (stav: StavKatalogu, sprava: string) => void;
   onSpat: () => void;
   /** ktorej kolekcie história; skrinky majú vlastné API, ostatné dostanú `obnov` */
-  kolekcia?: "skrinky" | "akvaria" | "sety";
+  kolekcia?: "skrinky" | "akvaria" | "sety" | "realizacie";
   spat?: string;
+  /** čo sa vracia, v 4. páde — do potvrdzovacej otázky */
+  celok?: string;
   /** návrat verzie pre inú kolekciu než skrinky — vráti chybu alebo null */
   obnov?: (verziaId: string) => Promise<string | null>;
 }) {
@@ -43,7 +46,7 @@ export default function HistoriaVerzii({
   }, [kolekcia]);
 
   const obnov = async (v: Verzia) => {
-    if (!window.confirm(`Vrátiť celý katalóg do stavu z ${cas(v.kedy)}? Všetky neskoršie zmeny sa tým vrátia späť (dajú sa obnoviť znova odtiaľto).`))
+    if (!window.confirm(`Vrátiť ${celok} do stavu z ${cas(v.kedy)}? Všetky neskoršie zmeny sa tým vrátia späť (dajú sa obnoviť znova odtiaľto).`))
       return;
     setObnovuje(v.id);
     setChyba("");

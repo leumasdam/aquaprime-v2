@@ -7,6 +7,7 @@
 
 import type { Product } from "../../products";
 import type { Chyba } from "../../katalog/kontrola";
+import type { Project } from "../../realizacie/projects";
 
 export type StavKatalogu = {
   katalog: Product[];
@@ -142,9 +143,45 @@ export async function posliPolozky<T>(kolekcia: KolekciaPoloziek, akcia: AkciaPo
   }
 }
 
-export async function historiaKolekcie(kolekcia: "skrinky" | KolekciaPoloziek): Promise<Verzia[]> {
+export async function historiaKolekcie(kolekcia: "skrinky" | "realizacie" | KolekciaPoloziek): Promise<Verzia[]> {
   const r = await json<{ ok: boolean; verzie: Verzia[] }>(
     await fetch(`/api/admin/katalog/historia?kolekcia=${kolekcia}`, { cache: "no-store" }),
   );
   return r.verzie ?? [];
+}
+
+/* ---------------- realizácie ---------------- */
+
+/** Galéria sa ukladá celá naraz — /api/admin/realizacie. */
+export type StavRealizacii = {
+  polozky: Project[];
+  /** stav, z ktorého editor vychádza; server podľa neho spozná súbežnú úpravu */
+  odtlacok: string;
+  ulozene: { kedy: string; kto: string } | null;
+  uloziskoPripravene: boolean;
+};
+
+export type VysledokRealizacii =
+  | ({ ok: true; poznamka: string } & StavRealizacii)
+  | { ok: false; chyba: string; chyby?: Chyba[]; konflikt?: boolean };
+
+export async function nacitajRealizacie(): Promise<StavRealizacii> {
+  return json<StavRealizacii>(await fetch("/api/admin/realizacie", { cache: "no-store" }));
+}
+
+export async function posliRealizacie(
+  telo: { akcia: "uloz"; polozky: Project[]; odtlacok: string | null } | { akcia: "obnov"; verziaId: string },
+): Promise<VysledokRealizacii> {
+  try {
+    const res = await fetch("/api/admin/realizacie", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(telo),
+    });
+    return await json<VysledokRealizacii>(res);
+  } catch (e) {
+    if (e instanceof Error && e.message === "odhlaseny")
+      return { ok: false, chyba: "Prihlásenie vypršalo. Obnovte stránku a prihláste sa znova." };
+    return { ok: false, chyba: "Server neodpovedá. Skontrolujte pripojenie a skúste to znova." };
+  }
 }

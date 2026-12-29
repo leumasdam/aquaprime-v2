@@ -5,29 +5,32 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
 import RealizacieHero from "./RealizacieHero";
 import { FilterLista, Segmented } from "../Filtre";
-import { categories, photo, projects as PROJEKTY_SK, type Category, type Project } from "./projects";
+import { altFotky, categories, FOTO_PO, FOTO_PRED, photo, type Category, type Project } from "./projects";
 import { projektEN } from "./projects-en";
 import s from "./realizacie.module.css";
 import { odkaz, type Jazyk } from "../jazyk";
 import type { Slovnik } from "../preklady";
 
 function Review({ project }: { project: Project }) {
-  return <p className={s.review}>{project.review}</p>;
+  return project.review ? <p className={s.review}>{project.review}</p> : null;
 }
 function Arrow({ back = false }: { back?: boolean }) {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden style={{ transform: back ? "rotate(180deg)" : undefined }}><path d="M4 12h15m-6-6 6 6-6 6" /></svg>;
 }
 
-export default function RealizacieShowcase({ t, jazyk }: { t: Slovnik["realizacie"]; jazyk: Jazyk }) {
+export default function RealizacieShowcase({ t, jazyk, projekty }: { t: Slovnik["realizacie"]; jazyk: Jazyk; projekty: Project[] }) {
   /* zobrazované texty sú v jazyku stránky, filtrovanie beží na SK kategóriách */
-  const projects = jazyk === "en" ? PROJEKTY_SK.map(projektEN) : PROJEKTY_SK;
+  const projects = jazyk === "en" ? projekty.map(projektEN) : projekty;
+  const kategoria = (p: Project) => t.kategorie[categories.indexOf(p.category)];
+  /* fotky z administrácie nemusia mať názov — čítačke vtedy povieme kategóriu */
+  const meno = (p: Project) => p.title || kategoria(p);
+  const alt = (p: Project) => altFotky(p, kategoria(p));
   const [category, setCategory] = useState<Category>(categories[0]);
   const [selected, setSelected] = useState<Project | null>(null);
   const [split, setSplit] = useState(50);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-  const podlaId = (id: string) => projects.find((p) => p.id === id) ?? projects[0];
   const visible = projects.filter(p => category === categories[0] || p.category === category);
   const movePhoto = (direction: number) => setSelected(p => {
     const index = visible.findIndex(item => item.id === p?.id);
@@ -73,8 +76,8 @@ export default function RealizacieShowcase({ t, jazyk }: { t: Slovnik["realizaci
         </span>
       </FilterLista>
       <div className={s.grid}>{visible.map(p => <article className={s.card} key={p.id}>
-        <button type="button" className={s.cardImage} onClick={() => openPhoto(p)} aria-label={`${t.zvacsit}: ${p.title}`}><Image src={photo(p)} alt={p.alt} fill sizes="(max-width: 620px) 90vw, (max-width: 1000px) 44vw, 29vw" /><span className={s.zoom} aria-hidden>↗</span><span className={s.cardCategory}>{t.kategorie[categories.indexOf(p.category)]}</span></button>
-        <div className={s.cardText}><p className={s.detail}>{p.detail}</p><h3><button type="button" onClick={() => openPhoto(p)}>{p.title}</button></h3><Review project={p} /></div>
+        <button type="button" className={s.cardImage} onClick={() => openPhoto(p)} aria-label={`${t.zvacsit}: ${meno(p)}`}><Image src={photo(p)} alt={alt(p)} fill sizes="(max-width: 620px) 90vw, (max-width: 1000px) 44vw, 29vw" /><span className={s.zoom} aria-hidden>↗</span><span className={s.cardCategory}>{kategoria(p)}</span></button>
+        {(p.title || p.detail || p.review) && <div className={s.cardText}>{p.detail && <p className={s.detail}>{p.detail}</p>}{p.title && <h3><button type="button" onClick={() => openPhoto(p)}>{p.title}</button></h3>}<Review project={p} /></div>}
       </article>)}</div>
     </section>
 
@@ -82,10 +85,10 @@ export default function RealizacieShowcase({ t, jazyk }: { t: Slovnik["realizaci
       <div className={s.transformCopy}><p className={s.kicker}>{t.predPoKicker}</p><h2 id="transformation-title">{t.predPoTitul1}<br />{t.predPoTitul2}</h2><p>{t.predPoText}</p><p className={s.small}>{t.predPoPozn}</p><Link href={odkaz("/dopyt", jazyk)} className={s.textLink}>{t.predPoCta} <span aria-hidden>↗</span></Link></div>
       <div className={s.compareBlock}>
         <div className={s.compare} style={{ "--split": `${split}%` } as CSSProperties}>
-          {/* dvojica pred / po — podľa id, nie podľa poradia v zozname:
-              zmazanie inej realizácie by inak posunulo fotky (30. 9. 2026) */}
-          <Image src={photo(podlaId("biela-hotova"))} alt={t.altPo} fill sizes="(max-width: 760px) 90vw, 52vw" />
-          <div className={s.before}><Image src={photo(podlaId("biela-pred"))} alt={t.altPred} fill sizes="(max-width: 760px) 90vw, 52vw" /></div>
+          {/* dvojica pred / po má pevné fotky — galériu si klient mení v administrácii
+              a zmazanie alebo presun fotky by inak rozbil porovnanie */}
+          <Image src={FOTO_PO} alt={t.altPo} fill sizes="(max-width: 760px) 90vw, 52vw" />
+          <div className={s.before}><Image src={FOTO_PRED} alt={t.altPred} fill sizes="(max-width: 760px) 90vw, 52vw" /></div>
           <span className={s.beforeLabel}>{t.pred}</span><span className={s.afterLabel}>{t.po}</span><span className={s.divider} aria-hidden><span>‹ ›</span></span>
           <input type="range" min="0" max="100" value={split} onChange={e => setSplit(Number(e.target.value))} aria-label={t.porovnat} aria-valuetext={t.porovnatHodnota.replace("{n}", String(split))} />
         </div><p className={s.compareHint}>{t.potiahnite}</p>
@@ -95,8 +98,8 @@ export default function RealizacieShowcase({ t, jazyk }: { t: Slovnik["realizaci
     <dialog ref={dialog} className={s.lightbox} aria-labelledby="photo-title" onCancel={e => { e.preventDefault(); closePhoto(); }} onClick={e => { if (e.target === e.currentTarget) closePhoto(); }} onKeyDown={e => { if (e.key === "ArrowRight") { e.preventDefault(); movePhoto(1); } if (e.key === "ArrowLeft") { e.preventDefault(); movePhoto(-1); } }}>
       {selected && <div className={s.lightboxInner}>
         <button type="button" className={s.close} aria-label={t.zavriet} onClick={closePhoto} autoFocus>✕</button>
-        <div className={s.lightboxImage} onTouchStart={touchStart} onTouchEnd={e => touchEnd(e, movePhoto)}><Image src={photo(selected)} alt={selected.alt} fill sizes="(max-width: 760px) 94vw, 68vw" /></div>
-        <div className={s.lightboxCopy}><div aria-live="polite" aria-atomic="true"><p className={s.kicker}>{t.kategorie[categories.indexOf(selected.category)]}</p><h2 id="photo-title">{selected.title}</h2><p className={s.detail}>{selected.detail}</p><Review project={selected} /></div><Link href={odkaz("/dopyt", jazyk)} className={s.primary}>{t.chcem}</Link><div className={s.arrows}><button type="button" disabled={visible.length < 2} onClick={() => movePhoto(-1)} aria-label={t.predchadzajuca}><Arrow back /></button><span>{visible.findIndex(p => p.id === selected.id) + 1} / {visible.length}</span><button type="button" disabled={visible.length < 2} onClick={() => movePhoto(1)} aria-label={t.nasledujuca}><Arrow /></button></div></div>
+        <div className={s.lightboxImage} onTouchStart={touchStart} onTouchEnd={e => touchEnd(e, movePhoto)}><Image src={photo(selected)} alt={alt(selected)} fill sizes="(max-width: 760px) 94vw, 68vw" /></div>
+        <div className={s.lightboxCopy}><div aria-live="polite" aria-atomic="true">{selected.title && <p className={s.kicker}>{kategoria(selected)}</p>}<h2 id="photo-title">{meno(selected)}</h2>{selected.detail && <p className={s.detail}>{selected.detail}</p>}<Review project={selected} /></div><Link href={odkaz("/dopyt", jazyk)} className={s.primary}>{t.chcem}</Link><div className={s.arrows}><button type="button" disabled={visible.length < 2} onClick={() => movePhoto(-1)} aria-label={t.predchadzajuca}><Arrow back /></button><span>{visible.findIndex(p => p.id === selected.id) + 1} / {visible.length}</span><button type="button" disabled={visible.length < 2} onClick={() => movePhoto(1)} aria-label={t.nasledujuca}><Arrow /></button></div></div>
       </div>}
     </dialog>
   </>;

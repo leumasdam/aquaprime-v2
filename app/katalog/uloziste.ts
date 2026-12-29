@@ -20,8 +20,8 @@
 
 import { BlobNotFoundError, BlobPreconditionFailedError, del, get, head, list, put } from "@vercel/blob";
 
-/** skrinky = katalóg skriniek, vzhlad = úvodné fotky radov, akvaria a sety = ich katalógy */
-export type Kolekcia = "skrinky" | "vzhlad" | "akvaria" | "sety";
+/** skrinky = katalóg skriniek, vzhlad = úvodné fotky radov, akvaria a sety = ich katalógy, realizacie = galéria */
+export type Kolekcia = "skrinky" | "vzhlad" | "akvaria" | "sety" | "realizacie";
 
 /** koľko verzií histórie držíme — staršie sa pri ukladaní mažú */
 const HISTORIA_LIMIT = 40;

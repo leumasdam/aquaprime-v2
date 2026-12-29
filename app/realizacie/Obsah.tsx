@@ -4,13 +4,14 @@ import RealizacieShowcase from "./RealizacieShowcase";
 import styles from "./realizacie.module.css";
 import { odkaz, type Jazyk } from "../jazyk";
 import type { Slovnik } from "../preklady";
+import type { Project } from "./projects";
 
-export default function RealizacieObsah({ t, jazyk }: { t: Slovnik; jazyk: Jazyk }) {
+export default function RealizacieObsah({ t, jazyk, projekty }: { t: Slovnik; jazyk: Jazyk; projekty: Project[] }) {
   const r = t.realizacie;
   const l = (h: string) => odkaz(h, jazyk);
   return (
     <main id="main" className={styles.page}>
-      <RealizacieShowcase t={r} jazyk={jazyk} />
+      <RealizacieShowcase t={r} jazyk={jazyk} projekty={projekty} />
       <section className={styles.workshop} aria-labelledby="workshop-title">
         <div>
           <p className={styles.kicker}>{r.dielnaKicker}</p>

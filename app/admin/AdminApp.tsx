@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import EditorKatalogu from "./katalog/EditorKatalogu";
 import EditorAkvarii from "./katalog/EditorAkvarii";
 import EditorSetov from "./katalog/EditorSetov";
+import EditorRealizacii from "./katalog/EditorRealizacii";
 import { AquaFishMark } from "../brand";
 import { PLAN_FRAZ } from "./keywords";
 
@@ -165,6 +166,14 @@ function Ikona({ id }: { id: string }) {
           <path d="M6.5 17v1.5M13.5 17v1.5" />
         </svg>
       );
+    case "realizacie":
+      return (
+        <svg {...spolocne}>
+          <rect x="3" y="4.5" width="14" height="11" rx="1" />
+          <circle cx="7.2" cy="8.3" r="1.2" />
+          <path d="m3.5 14 3.8-3.6 2.7 2.4 2.6-2.8 3.9 4" />
+        </svg>
+      );
     case "blog":
       return (
         <svg {...spolocne}>
@@ -190,6 +199,7 @@ const TABY = {
   skrinky: "Skrinky",
   akvaria: "Akváriá",
   sety: "Sety",
+  realizacie: "Realizácie",
   navstevnost: "Návštevnosť",
   seo: "SEO",
   slova: "Kľúčové slová",
@@ -204,7 +214,7 @@ type TabId = keyof typeof TABY;
 const SKUPINY: { label: string | null; taby: TabId[] }[] = [
   { label: null, taby: ["prehlad"] },
   { label: "Marketing", taby: ["navstevnost", "seo", "slova", "agenti"] },
-  { label: "Obsah", taby: ["skrinky", "akvaria", "sety", "ai", "blog"] },
+  { label: "Obsah", taby: ["skrinky", "akvaria", "sety", "realizacie", "ai", "blog"] },
   { label: "Systém", taby: ["nastavenia"] },
 ];
 
@@ -250,11 +260,13 @@ export default function AdminApp() {
   const [editorOtvoreny, setEditorOtvoreny] = useState(false);
   const [akvariaOtvorene, setAkvariaOtvorene] = useState(false);
   const [setyOtvorene, setSetyOtvorene] = useState(false);
+  const [realizacieOtvorene, setRealizacieOtvorene] = useState(false);
   const setTab = useCallback((t: TabId) => {
     setTabStav(t);
     if (t === "skrinky") setEditorOtvoreny(true);
     if (t === "akvaria") setAkvariaOtvorene(true);
     if (t === "sety") setSetyOtvorene(true);
+    if (t === "realizacie") setRealizacieOtvorene(true);
     // záložka v adrese — po obnovení stránky sa klient vráti tam, kde bol
     window.history.replaceState(null, "", t === "prehlad" ? "/admin" : `/admin#${t}`);
   }, []);
@@ -436,6 +448,11 @@ export default function AdminApp() {
         {setyOtvorene && (
           <div hidden={tab !== "sety"}>
             <EditorSetov />
+          </div>
+        )}
+        {realizacieOtvorene && (
+          <div hidden={tab !== "realizacie"}>
+            <EditorRealizacii />
           </div>
         )}
 

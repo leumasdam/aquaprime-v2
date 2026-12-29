@@ -68,7 +68,7 @@ export function integracie() {
   };
 }
 
-export function zdravieWebu(katalog: Product[]) {
+export function zdravieWebu(katalog: Product[], realizacieVlastne = false) {
   const i = integracie();
   const stats = katalogStats(katalog);
   // checklist zoradený podľa dôležitosti — čo blokuje ostrý štart
@@ -131,9 +131,11 @@ export function zdravieWebu(katalog: Product[]) {
     },
     {
       id: "realizacie",
-      ok: false,
-      titul: "Realizácie sú ukážkové",
-      detail: "Sekcia Realizácie čaká na skutočné fotky a texty od klienta.",
+      ok: realizacieVlastne,
+      titul: realizacieVlastne ? "Realizácie majú vlastné fotky" : "Realizácie sú ukážkové",
+      detail: realizacieVlastne
+        ? "Galériu si spravujete v sekcii Realizácie."
+        : "Skutočné fotky od zákazníkov si pridáte sami v sekcii Realizácie.",
     },
     {
       id: "podmienky",

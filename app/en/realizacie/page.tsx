@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RealizacieObsah from "../../realizacie/Obsah";
 import { EN } from "../../preklady";
+import { nacitajRealizacie } from "../../katalog/realizacie";
 
 export const metadata: Metadata = {
   title: EN.realizacie.metaTitul,
@@ -11,6 +12,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Page() {
-  return <RealizacieObsah t={EN} jazyk="en" />;
+export default async function Page() {
+  return <RealizacieObsah t={EN} jazyk="en" projekty={await nacitajRealizacie()} />;
 }
