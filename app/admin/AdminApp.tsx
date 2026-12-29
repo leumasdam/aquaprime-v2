@@ -950,7 +950,7 @@ export default function AdminApp() {
                 <ol className="ad-steps">
                   <li>Doplniť DIČ do bodu 2 obchodných podmienok (SK aj EN).</li>
                   <li>Hotové: FIRMA_IBAN (QR platby) aj Stripe kľúče (platba kartou) sú nastavené.</li>
-                  <li>Hotové: príplatok za nožičky je 17,30 € za kompletnú nohu (nožička 9,90 € a koncovka 30 × 30 za 7,40 €), nôh je 4 až 10 podľa šírky skrinky. Skontrolovať ceny v katalógu.</li>
+                  <li>Hotové: kompletná noha je nožička s koncovkou. Na výber sú nožičky Ø50 × 90 za 9,90 € a Ø60 × 110 za 5,80 €. Koncovka je 30 × 30 za 7,40 €, od šírky 150 cm 40 × 40 za 8,90 €. Nôh je 4 až 10 podľa šírky skrinky.</li>
                   <li>Vo Verceli zmazať premennú SITE_PASSWORD → zámok zmizne.</li>
                   <li>V kóde prepnúť SKRYTY_PRED_VYHLADAVACMI na false → zapne sa indexovanie a sitemap.</li>
                   <li>Overiť doménu v Search Console a odoslať sitemap.</li>
